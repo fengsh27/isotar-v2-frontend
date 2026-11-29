@@ -37,9 +37,9 @@ export function StepSpecies() {
             setSpecies(nextSpecies);
             setMirnaId("");
 
-            if (nextSpecies !== "9606") {
-              setHumanReference("");
-            }
+            // Back to human: preselect hg38 again rather than leaving the
+            // reference blank; any other species has a fixed genome.
+            setHumanReference(nextSpecies === "9606" ? "hg38" : "");
           }}
           className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus:border-teal-600 focus:outline-none"
         >
@@ -55,7 +55,9 @@ export function StepSpecies() {
       {isHuman ? (
         <div className="rounded-xl border border-zinc-200 bg-white/80 p-4">
           <p className="text-sm font-semibold text-zinc-900">Reference file (Homo sapiens)</p>
-          <p className="mt-1 text-xs text-zinc-600">Choose genome reference: hg19 or hg38.</p>
+          <p className="mt-1 text-xs text-zinc-600">
+            Choose genome reference: hg19 or hg38 (hg38 is selected by default).
+          </p>
 
           <div className="mt-3 flex flex-wrap gap-4">
             <label className="inline-flex items-center gap-2 text-sm text-zinc-800">

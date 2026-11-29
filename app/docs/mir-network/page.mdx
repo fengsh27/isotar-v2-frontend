@@ -20,7 +20,8 @@ correlated in your data. To find a miRNA's targets without a hypothesis, use
 
 ## 1. Species
 
-Choose the species; for human, also choose **hg19** or **hg38**. Changing the species later clears
+Choose the species; for human, also choose **hg19** or **hg38**. Human on **hg38** is selected
+when you start. Changing the species later clears
 the selected miRNA.
 
 ## 2. One miRNA, and optional variants
@@ -58,6 +59,9 @@ FMO2, ENST00000668474, , 0.48, 0.66
 - Correlations are **magnitudes**: a negative value is read as its absolute value. A value above 1
   is rejected.
 - The table under the box, **What will be submitted**, shows exactly how each line was read.
+- For human, **Load example pairs** fills the box with five pairs of well-studied genes and
+  well-known lncRNAs (BCL2–KCNQ1OT1, CDK6–NEAT1, CCND1–XIST, PTEN–MALAT1, EZH2–CDKN2B-AS1) with
+  the correlations left empty, so they rank on prediction agreement alone.
 
 <Callout tone="warning" title="lncRNAs must be Ensembl transcript IDs (ENST…)">
   Predictions are made per transcript, so isoTar rejects lncRNA **symbols** (`MAGI2-AS3`) and

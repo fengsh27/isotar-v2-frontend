@@ -94,8 +94,10 @@ const initialState: Pick<
   | "cores"
 > = {
   step: 0,
-  species: "",
-  humanReference: "",
+  species: "9606",
+  // Homo sapiens on hg38 is preselected (visible on the Species step), the
+  // most common choice; the user can change both.
+  humanReference: "hg38",
   selectedMirnas: [],
   preIds: {},
   variants: {},
