@@ -221,29 +221,6 @@ export default function Home() {
         </div>
       </section> */}
 
-      <section className="pt-2 text-center">
-        <Dropdown>
-          <DropdownTrigger>
-            <Button className="h-11 rounded-xl bg-teal-700 px-6 font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-1 hover:bg-teal-800 hover:shadow-xl hover:shadow-teal-900/20 active:scale-[0.98]">
-              Start isoTar analysis
-            </Button>
-          </DropdownTrigger>
-          <DropdownMenu
-            aria-label="Select analysis workflow"
-            onAction={(key) => router.push(key as string)}
-          >
-            <DropdownItem key="/run?workflow=mir-target&new=1">
-              miR-Target Prediction
-            </DropdownItem>
-            <DropdownItem key="/run?workflow=mir-lncrna&new=1">
-              miR-LncRNA Prediction
-            </DropdownItem>
-            <DropdownItem key="/network">
-              miR-Network Visualization
-            </DropdownItem>
-          </DropdownMenu>
-        </Dropdown>
-      </section>
     </div>
   );
 }

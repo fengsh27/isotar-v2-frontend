@@ -176,3 +176,39 @@ export function toPairPayload(pair: ParsedPair): NetworkPairInput {
   if (Object.keys(pair.corr).length) payload.corr = { ...pair.corr };
   return payload;
 }
+
+/** Ready-made ceRNA pairs for the Pairs step's "Load example pairs" button,
+ *  keyed by genome. Well-studied genes with well-known lncRNAs, each lncRNA
+ *  given as a transcript present in both the hg19 and hg38 references (pairs
+ *  need a transcript, not a gene id). Chosen from a 10 x 8 grid run against
+ *  hsa-miR-21-5p, let-7a-5p, miR-155-5p, miR-101-3p and miR-1-3p with every
+ *  tool: each of those miRNAs bridges at least one of these pairs. Correlations
+ *  are left blank on purpose -- they are measurements, and an example must not
+ *  pretend to have them. Genomes without a set get no button. */
+export interface ExamplePair {
+  gene: string;
+  lncrna: string;
+  lncrnaLabel: string;
+}
+
+const HUMAN_EXAMPLE_PAIRS: ExamplePair[] = [
+  { gene: "BCL2", lncrna: "ENST00000597346", lncrnaLabel: "KCNQ1OT1" },
+  { gene: "CDK6", lncrna: "ENST00000501122", lncrnaLabel: "NEAT1" },
+  { gene: "CCND1", lncrna: "ENST00000429829", lncrnaLabel: "XIST" },
+  { gene: "PTEN", lncrna: "ENST00000534336", lncrnaLabel: "MALAT1" },
+  { gene: "EZH2", lncrna: "ENST00000428597", lncrnaLabel: "CDKN2B-AS1" },
+];
+
+const EXAMPLE_PAIRS: Record<string, ExamplePair[]> = {
+  hg38: HUMAN_EXAMPLE_PAIRS,
+  hg19: HUMAN_EXAMPLE_PAIRS,
+};
+
+export function examplePairs(genome: string): ExamplePair[] | null {
+  return EXAMPLE_PAIRS[genome] ?? null;
+}
+
+/** The example as pairs-textarea text: gene and lncRNA only, comma-separated. */
+export function examplePairsText(pairs: ExamplePair[]): string {
+  return pairs.map((pair) => `${pair.gene}, ${pair.lncrna}`).join("\n");
+}

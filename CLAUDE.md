@@ -343,7 +343,9 @@ Wizard state is held in **Zustand**, split by workflow family. Both stores are e
 * `workflow` is synced from the URL param `?workflow=` on every mount — do not rely on Zustand alone for workflow identity
 * Canonical fields:
   * `step`, `workflow` — `"mir-target"` | `"mir-lncrna"`
-  * `species`, `humanReference` — `humanReference` (`hg19` | `hg38`) is required only for `9606`
+  * `species`, `humanReference` — `humanReference` (`hg19` | `hg38`) is required only for `9606`.
+    Both stores start on `9606` / `hg38`, shown selected on the Species step (a visible default,
+    §7.3); switching back to human from another species reselects `hg38`
   * `mirnaId`, `preId`
   * `useCustomMirnaSeq`, `customMirnaSeq`, `customMirnaName` — custom-sequence mode; when on, `preId` is not submitted and the Operation step is skipped
   * `operationSubstep` (`"shift" | "modification"`), `modifications: ModificationInput[]`, `shiftLeft`, `shiftRight` — the raw operation editor state. There is **no** single `operation` field; the operation type is derived by `evaluateOperationState` (`lib/operation.ts`)
@@ -358,7 +360,7 @@ Wizard state is held in **Zustand**, split by workflow family. Both stores are e
 **`stores/networkWizardStore.ts`** — `mir-network` workflow.
 
 * Canonical fields:
-  * `species`, `humanReference`
+  * `species`, `humanReference` — start on `9606` / `hg38`, as in the single-miRNA store
   * `selectedMirnas: string[]`
   * `preIds: Record<mirnaId, preId>` — only populated for miRNAs mapping to >1 precursor
   * `variants: Record<mirnaId, NetworkVariantEditor[]>` — sparse; WT is implicit and never appears here. Each editor holds `{ key, shiftLeft, shiftRight, rows }`; `toJobPayload` serializes it to the backend's `NetworkVariantSpec[]` via `evaluateOperationState` (the shared validator used by the single-miRNA Operation step).
@@ -375,6 +377,12 @@ Both stores expose `toJobPayload()`, which is the **single validation gate**
 before `POST /api/v1/jobs`: it returns `null` rather than a partial payload
 whenever the run is not submittable. Keep new validation there, not only in a
 step component, so a user who jumps back to Review cannot bypass it.
+
+The Select Target card and the Pairs step offer **Load example …** buttons
+(`targetExampleSet` in `lib/targets.ts`, `examplePairs` in `lib/pairs.ts`), human
+only. Every entry was checked against the backend reference and in real jobs
+for non-empty results — rerun that check before changing a list. The examples
+never carry correlations: those are measurements.
 
 Shared domain logic lives in `lib/` and is deliberately shared between the two
 wizards so they cannot drift from each other or from the backend —

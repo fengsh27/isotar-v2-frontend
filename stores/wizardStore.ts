@@ -84,13 +84,15 @@ const initialState: Pick<
   customMirnaName: "",
   useCustomMirnaSeq: false,
   preId: "",
-  humanReference: "",
+  // Homo sapiens on hg38 is preselected (visible on the Species step), the
+  // most common choice; the user can change both.
+  humanReference: "hg38",
   modifications: [],
   shiftLeft: "",
   shiftRight: "",
   tools: [],
   targetGeneIds: "",
-  species: "",
+  species: "9606",
   config: {
     cores: MAX_CORES_PER_JOB,
     maxRuntime: "Default",

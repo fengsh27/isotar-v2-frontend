@@ -10,6 +10,7 @@ import {
   findRefSeqTargets,
   geneTargetExamples,
   parseTargets,
+  targetExampleSet,
 } from "@/lib/targets";
 import type { TargetValidationResult } from "@/lib/types";
 import { useWizardStore } from "@/stores/wizardStore";
@@ -109,6 +110,10 @@ export function StepConfig() {
       setIsChecking(false);
     }
   }
+
+  const exampleSet = targetExampleSet(genome, targetType);
+  const exampleText = exampleSet ? exampleSet.ids.join("\n") : "";
+  const showsExample = !!exampleSet && targetGeneIds.trim() === exampleText;
 
   const ex = geneTargetExamples(genome);
   const exampleIds = [ex.geneId, ex.transcriptId].filter(Boolean).join(" / ");
@@ -238,7 +243,7 @@ export function StepConfig() {
                 classNames={{ inputWrapper: "bg-white" }}
                 minRows={4}
               />
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <Button
                   size="sm"
                   variant="flat"
@@ -246,6 +251,16 @@ export function StepConfig() {
                 >
                   Upload file (.txt)
                 </Button>
+                {exampleSet ? (
+                  <Button
+                    size="sm"
+                    variant="flat"
+                    isDisabled={showsExample}
+                    onPress={() => handleTargetsChange(exampleText)}
+                  >
+                    {isLncrnaWorkflow ? "Load example lncRNAs" : "Load example genes"}
+                  </Button>
+                ) : null}
                 <Button
                   size="sm"
                   variant="flat"
@@ -277,6 +292,12 @@ export function StepConfig() {
                   </Button>
                 )}
               </div>
+              {showsExample && exampleSet ? (
+                <p className="text-xs text-zinc-600">
+                  Example {isLncrnaWorkflow ? "lncRNAs" : "genes"}, well-studied and replaceable:{" "}
+                  {exampleSet.labels.join(", ")}.
+                </p>
+              ) : null}
               <input
                 ref={fileInputRef}
                 type="file"

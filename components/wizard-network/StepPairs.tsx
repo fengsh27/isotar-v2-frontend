@@ -14,6 +14,8 @@ import {
   CORR_LABELS,
   DEFAULT_CORR,
   effectiveCorr,
+  examplePairs,
+  examplePairsText,
   parsePairs,
   type CorrKey,
   type MalformedPair,
@@ -61,6 +63,9 @@ export function StepPairs() {
     species === "9606"
       ? humanReference || "hg38"
       : SPECIES_OPTIONS.find((o) => o.value === species)?.genome ?? "hg38";
+  const exampleSet = examplePairs(genome);
+  const exampleText = exampleSet ? examplePairsText(exampleSet) : "";
+  const showsExample = !!exampleSet && pairsText.trim() === exampleText;
 
   const negatedCount = useMemo(
     () => pairs.reduce((total, pair) => total + pair.negated.length, 0),
@@ -198,6 +203,16 @@ export function StepPairs() {
             <span className="rounded-full bg-teal-50 px-2 py-0.5 font-medium text-teal-700">
               {pairs.length} / {MAX_NETWORK_PAIRS} pair(s)
             </span>
+            {exampleSet ? (
+              <Button
+                size="sm"
+                variant="flat"
+                isDisabled={showsExample}
+                onPress={() => setPairsText(exampleText)}
+              >
+                Load example pairs
+              </Button>
+            ) : null}
             {isChecking ? (
               <span className="flex items-center gap-1 text-zinc-500">
                 <Spinner size="sm" /> checking identifiers…
@@ -210,6 +225,15 @@ export function StepPairs() {
             </span>
           ) : null}
         </div>
+
+        {showsExample && exampleSet ? (
+          <p className="text-xs text-zinc-600">
+            Example pairs, well-studied genes with well-known lncRNAs:{" "}
+            {exampleSet.map((pair) => `${pair.gene}–${pair.lncrnaLabel}`).join(", ")}.
+            Correlations are left blank (scored as 1); add your own measurements for a
+            meaningful score.
+          </p>
+        ) : null}
 
         {pairs.length === 0 && !hasMalformed ? (
           <p className="text-xs text-zinc-500">

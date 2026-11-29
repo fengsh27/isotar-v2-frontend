@@ -17,7 +17,8 @@ gene-set enrichment.
 
 ## 1. Species
 
-Choose the species; for human, also choose **hg19** or **hg38**.
+Choose the species; for human, also choose **hg19** or **hg38**. Human on **hg38** is selected
+when you start.
 
 ## 2. miRNA
 
@@ -68,6 +69,11 @@ The defaults suit almost every job. Two optional cards:
   here. **Check Validation** looks each entry up in the species' reference and shows what it
   matched, for example *Ensembl gene → TP53 · 25 RefSeq isoforms*, or why it was not found; fix or
   remove the entries it cannot find to continue.
+
+  For human, **Load example genes** fills the box with ten well-studied genes (PTEN, KRAS, BCL2,
+  MYC, TP53, EZH2, CDK6, HMGA2, ZEB1, CCND1); miR-LncRNA's **Load example lncRNAs** does the same
+  with ten well-known lncRNAs (MALAT1, NEAT1, XIST, HOTAIR, H19, KCNQ1OT1, MEG3, GAS5, PVT1,
+  ZFAS1) as Ensembl gene IDs. Either replaces what is in the box.
 
 <Callout tone="note" title="Leave Select Target empty for enrichment">
   Enrichment tests the job's predicted genes against whole gene-set databases. It needs a
