@@ -172,16 +172,20 @@ export function JobStatus({ jobId }: { jobId: string }) {
                   Kill Job
                 </Button>
               ) : null}
-              <Button
-                size="sm"
-                variant="flat"
-                onPress={() => {
-                  untrackJobId(jobId);
-                  router.push("/jobs");
-                }}
-              >
-                Remove from List
-              </Button>
+              {/* A demo job is listed for every visitor from the server's
+                  registry, not from this browser, so there is nothing to remove. */}
+              {job.demo ? null : (
+                <Button
+                  size="sm"
+                  variant="flat"
+                  onPress={() => {
+                    untrackJobId(jobId);
+                    router.push("/jobs");
+                  }}
+                >
+                  Remove from List
+                </Button>
+              )}
             </div>
           ) : null}
         </div>

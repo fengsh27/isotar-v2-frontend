@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Alert, Button, Card, CardBody, Chip, Spinner } from "@heroui/react";
 
-import { getJob, killJob } from "@/lib/api";
+import { getDemoJobs, getJob, killJob } from "@/lib/api";
 import { readTrackedJobIds, untrackJobId } from "@/lib/jobStorage";
 import { STATUS_COLOR, WORKFLOW_SHORT_LABELS } from "@/lib/constants";
 import type { JobRecord } from "@/lib/types";
@@ -13,6 +13,10 @@ type JobRow = {
   jobId: string;
   job?: JobRecord;
   error?: string;
+  /** A registered demo job (GET /api/v1/jobs/demo): listed first for every
+   *  visitor, never stored in this browser, and read-only and already
+   *  finished, so it has no Query Status, Remove or Kill button. */
+  demo?: boolean;
 };
 
 function formatDateTime(value?: number): string {
@@ -24,15 +28,17 @@ function jobStatus(row: JobRow): JobRecord["status"] | "unknown" {
   return row.job?.status ?? "unknown";
 }
 
-async function fetchTrackedJobs(ids: string[]): Promise<JobRow[]> {
+async function fetchJobs(ids: string[], demoIds: Set<string>): Promise<JobRow[]> {
   const rows = await Promise.all(
-    ids.map(async (jobId) => {
+    ids.map(async (jobId): Promise<JobRow> => {
+      const demo = demoIds.has(jobId);
       try {
         const job = await getJob(jobId);
-        return { jobId, job };
+        return { jobId, job, demo: demo || job.demo === true };
       } catch (error) {
         return {
           jobId,
+          demo,
           error: error instanceof Error ? error.message : "Unable to fetch job from server.",
         };
       }
@@ -42,16 +48,30 @@ async function fetchTrackedJobs(ids: string[]): Promise<JobRow[]> {
   return rows;
 }
 
+/** The server's demo job ids, in its workflow order; none when the server has
+ *  no demos or the listing fails, so the browser's own jobs still load. */
+async function fetchDemoJobIds(): Promise<string[]> {
+  try {
+    return (await getDemoJobs()).map((job) => job.job_id);
+  } catch {
+    return [];
+  }
+}
+
 export default function JobsPage() {
   const [rows, setRows] = useState<JobRow[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [busyJobIds, setBusyJobIds] = useState<string[]>([]);
 
-  const hasTrackedJobs = rows.length > 0;
+  const demoCount = useMemo(() => rows.filter((row) => row.demo).length, [rows]);
+  const trackedCount = rows.length - demoCount;
 
   const runningCount = useMemo(
-    () => rows.filter((row) => row.job?.status === "queued" || row.job?.status === "running").length,
+    () =>
+      rows.filter(
+        (row) => !row.demo && (row.job?.status === "queued" || row.job?.status === "running"),
+      ).length,
     [rows],
   );
 
@@ -70,15 +90,18 @@ export default function JobsPage() {
     setError("");
 
     try {
-      const ids = readTrackedJobIds();
+      // Demo jobs first; a demo id this browser also tracks is listed once, as
+      // a demo.
+      const demoIds = await fetchDemoJobIds();
+      const demoSet = new Set(demoIds);
+      const ids = [...demoIds, ...readTrackedJobIds().filter((id) => !demoSet.has(id))];
 
       if (!ids.length) {
         setRows([]);
         return;
       }
 
-      const fetched = await fetchTrackedJobs(ids);
-      setRows(fetched);
+      setRows(await fetchJobs(ids, demoSet));
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Unable to load tracked jobs.");
       setRows([]);
@@ -93,11 +116,13 @@ export default function JobsPage() {
 
     try {
       const job = await getJob(jobId);
-      setRows((prev) => prev.map((row) => (row.jobId === jobId ? { jobId, job } : row)));
+      setRows((prev) => prev.map((row) => (row.jobId === jobId ? { ...row, job, error: undefined } : row)));
     } catch (refreshError) {
       const message =
         refreshError instanceof Error ? refreshError.message : "Unable to query this job status.";
-      setRows((prev) => prev.map((row) => (row.jobId === jobId ? { jobId, error: message } : row)));
+      setRows((prev) =>
+        prev.map((row) => (row.jobId === jobId ? { ...row, job: undefined, error: message } : row)),
+      );
     } finally {
       markBusy(jobId, false);
     }
@@ -112,7 +137,7 @@ export default function JobsPage() {
       setRows((prev) =>
         prev.map((row) =>
           row.jobId === jobId && row.job
-            ? { jobId, job: { ...row.job, status: killed.status } }
+            ? { ...row, job: { ...row.job, status: killed.status } }
             : row,
         ),
       );
@@ -138,8 +163,9 @@ export default function JobsPage() {
         <div>
           <h1 className="text-3xl font-semibold text-zinc-900">My Jobs</h1>
           <p className="mt-1 text-sm text-zinc-700">
-            Tracked jobs in this browser: {rows.length}
+            Tracked jobs in this browser: {trackedCount}
             {runningCount ? ` (${runningCount} active)` : ""}
+            {demoCount ? `, plus ${demoCount} demo job${demoCount === 1 ? "" : "s"}` : ""}
           </p>
         </div>
         <Button variant="flat" onPress={loadTrackedJobs}>
@@ -157,7 +183,7 @@ export default function JobsPage() {
         </div>
       ) : null}
 
-      {!isLoading && !hasTrackedJobs ? (
+      {!isLoading && !trackedCount ? (
         <Card className="surface-panel rounded-2xl border-0">
           <CardBody className="text-sm text-zinc-700">
             No tracked jobs in local storage. Start one from{" "}
@@ -173,7 +199,8 @@ export default function JobsPage() {
         {rows.map((row) => {
           const status = jobStatus(row);
           const isBusy = busyJobIds.includes(row.jobId);
-          const canKill = row.job?.status === "queued" || row.job?.status === "running";
+          const canKill =
+            !row.demo && (row.job?.status === "queued" || row.job?.status === "running");
 
           return (
             <Card key={row.jobId} className="surface-panel rounded-2xl border-0">
@@ -182,6 +209,11 @@ export default function JobsPage() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-sm font-semibold text-zinc-900">{row.jobId}</p>
+                      {row.demo ? (
+                        <Chip size="sm" variant="flat" color="warning">
+                          Demo
+                        </Chip>
+                      ) : null}
                       {row.job?.workflow ? (
                         <Chip size="sm" variant="flat" color="secondary">
                           {WORKFLOW_SHORT_LABELS[row.job.workflow]}
@@ -190,6 +222,7 @@ export default function JobsPage() {
                     </div>
                     <p className="text-xs text-zinc-600">
                       Created {formatDateTime(row.job?.created_at)}
+                      {row.demo ? " · Read-only example shared by every visitor" : ""}
                     </p>
                   </div>
                   <Chip
@@ -211,9 +244,11 @@ export default function JobsPage() {
                 ) : null}
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <Button size="sm" variant="flat" onPress={() => refreshJob(row.jobId)} isLoading={isBusy}>
-                    Query Status
-                  </Button>
+                  {row.demo ? null : (
+                    <Button size="sm" variant="flat" onPress={() => refreshJob(row.jobId)} isLoading={isBusy}>
+                      Query Status
+                    </Button>
+                  )}
                   <Link href={`/jobs/${row.jobId}`}>
                     <Button as="span" size="sm" color="primary" variant="flat">
                       View
@@ -237,9 +272,11 @@ export default function JobsPage() {
                       Kill Job
                     </Button>
                   ) : null}
-                  <Button size="sm" variant="flat" onPress={() => removeJob(row.jobId)}>
-                    Remove
-                  </Button>
+                  {row.demo ? null : (
+                    <Button size="sm" variant="flat" onPress={() => removeJob(row.jobId)}>
+                      Remove
+                    </Button>
+                  )}
                 </div>
               </CardBody>
             </Card>

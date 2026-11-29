@@ -529,6 +529,12 @@ Two result-rendering details that are easy to break:
   `started_at`/`finished_at` only bracket the work and span other tools' runs.
 * Tracked job IDs live in `localStorage` (`lib/jobStorage.ts`, key
   `isotar.job_ids`) — the job list is per-browser, not server-side.
+  The one exception is the server's demo jobs: `/jobs` lists them first for
+  every visitor from `GET /api/v1/jobs/demo` (never stored in the browser,
+  listed once if the browser also tracks one), tagged "Demo" before the
+  workflow tag and without Query Status, Kill or Remove; the job page hides
+  "Remove from List" for them. A failed demo listing leaves the browser's own
+  jobs unaffected.
 
 ---
 
