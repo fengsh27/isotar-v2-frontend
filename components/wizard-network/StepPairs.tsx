@@ -20,7 +20,16 @@ import {
   type CorrKey,
   type MalformedPair,
 } from "@/lib/pairs";
+import { geneTargetExamples } from "@/lib/targets";
 import { useNetworkWizardStore } from "@/stores/networkWizardStore";
+
+/** The five pair columns, shown as a fixed header above the box. It is not
+ *  part of the text, so it can never be pasted over or parsed as a pair. */
+const PAIR_COLUMNS: { label: string; optional: boolean }[] = [
+  { label: "Gene", optional: false },
+  { label: "lncRNA", optional: false },
+  ...CORR_COLUMNS.map((key) => ({ label: CORR_LABELS[key], optional: true })),
+];
 
 const MALFORMED_REASON_COPY: Record<MalformedPair["reason"], string> = {
   missing_fields: "needs at least a gene and a lncRNA",
@@ -63,6 +72,8 @@ export function StepPairs() {
     species === "9606"
       ? humanReference || "hg38"
       : SPECIES_OPTIONS.find((o) => o.value === species)?.genome ?? "hg38";
+  const geneEx = geneTargetExamples(genome);
+  const geneIdExamples = [geneEx.geneId, geneEx.transcriptId].filter(Boolean).join(" or ");
   const exampleSet = examplePairs(genome);
   const exampleText = exampleSet ? examplePairsText(exampleSet) : "";
   const showsExample = !!exampleSet && pairsText.trim() === exampleText;
@@ -185,13 +196,28 @@ export function StepPairs() {
       </div>
 
       <div className="rounded-2xl border border-zinc-200 bg-white/80 p-4 space-y-3">
+        <div aria-hidden="true" className="flex flex-wrap items-center gap-x-1 gap-y-1 font-mono text-xs">
+          {PAIR_COLUMNS.map((column, index) => (
+            <span key={column.label} className="inline-flex items-center gap-1">
+              <span
+                className={`rounded-md px-2 py-0.5 ${
+                  column.optional ? "bg-zinc-100 text-zinc-700" : "bg-teal-50 font-semibold text-teal-800"
+                }`}
+              >
+                {column.label}
+                {column.optional ? <span className="ml-1 font-sans text-zinc-400">(optional)</span> : null}
+              </span>
+              {index < PAIR_COLUMNS.length - 1 ? <span className="text-zinc-400">,</span> : null}
+            </span>
+          ))}
+        </div>
         <Textarea
           label="Pairs (one per line)"
           placeholder={"TP53, ENST00000610542, , 0.87, 1\nMYC\tENST00000451147\t0.4\t0.6\t0.9"}
           value={pairsText}
           onValueChange={setPairsText}
           description={
-            "Five columns: GENE, LNCRNA, corr(miRNA,gene), corr(miRNA,lncRNA), corr(gene,lncRNA). Only the first two are required — leave a correlation empty to score it as 1. Separate with commas or tabs (an empty column needs an explicit separator). Gene as a symbol (e.g. TP53) or RefSeq (NM_…); lncRNA as a transcript ID (e.g. ENST00000…). Correlations are magnitudes between 0 and 1; a negative value is read as its absolute value. A leading header row is tolerated."
+            `Columns in the order shown above; only Gene and lncRNA are required — leave a correlation empty to score it as 1. Separate with commas or tabs (an empty column needs an explicit separator). Gene: a gene label (e.g. ${geneEx.symbol}) or Ensembl ID (e.g. ${geneIdExamples}); a gene label or gene ID covers every RefSeq isoform of the gene, a transcript ID only its exact RefSeq equivalent. RefSeq IDs (NM_…) are also accepted. lncRNA: an Ensembl transcript ID (e.g. ENST00000597346), not a gene ID. Correlations are magnitudes between 0 and 1; a negative value is read as its absolute value. A pasted header line starting "Gene, lncRNA" is skipped.`
           }
           minRows={6}
           variant="bordered"
