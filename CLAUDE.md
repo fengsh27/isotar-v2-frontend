@@ -428,8 +428,16 @@ may carry `warnings` (`JobWarning[]`), shown as alerts above the results —
 never ran (the backend once skipped a mismatched base silently), so its
 results are wild type; `targetscan_wrong_species` marks a non-human job whose
 TargetScan ran on human data (before per-species datasets), so its TargetScan
-targets are human genes. Never hide or soften these. What it shows is
-workflow-dependent:
+targets are human genes. Never hide or soften these. A job with `demo: true`
+is one of the server's registered demo jobs (`GET /api/v1/jobs/demo`, listed
+on the home page as "View demo results"; registered in the backend with
+`python3.6 -m app_v1.demo_jobs mark`): shared by every visitor and read-only
+on the backend, which answers 409 to delete, kill, enrichment and verification.
+`JobStatus` shows a "Demo job" banner with a "Run your own" link and passes
+`readOnly` down to `JobResults` → `EnrichmentPanel` / `NetworkPanel` →
+`VerificationPanel`, which then show what was computed and hide the run
+buttons. Never hard-code demo job ids in the frontend; they are per server.
+What it shows is workflow-dependent:
 
 * `mir-network` → `NetworkPanel` / `NetworkGraph` (Cytoscape + klay) only, no
   tabs. Filtering is by **ceRNA score**, not by edge tool count: the score

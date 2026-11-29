@@ -1,10 +1,43 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Card, CardBody, CardHeader, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger } from "@heroui/react";
 
+import { getDemoJobs } from "@/lib/api";
+import { WORKFLOW_SHORT_LABELS } from "@/lib/constants";
+import type { DemoJob } from "@/lib/types";
+
+/** One line under a demo menu item: what the job ran, so the visitor can pick. */
+function describeDemo(job: DemoJob): string {
+  const mirna = job.mirna_id ?? (job.mirna_ids?.length ? job.mirna_ids.join(", ") : "");
+  const parts = [mirna, job.genome ?? ""];
+  if (job.workflow === "mir-network" && job.pair_count) {
+    parts.push(`${job.pair_count} ceRNA pair${job.pair_count === 1 ? "" : "s"}`);
+  } else if (job.modifications?.length || job.shift) {
+    parts.push("with a variant");
+  }
+  return parts.filter(Boolean).join(" · ");
+}
+
 export default function Home() {
   const router = useRouter();
+  // Demo jobs are registered per server (backend `app_v1.demo_jobs`); the menu
+  // appears only when the API lists at least one. A failed fetch just hides it.
+  const [demoJobs, setDemoJobs] = useState<DemoJob[]>([]);
+  useEffect(() => {
+    let active = true;
+    getDemoJobs()
+      .then((jobs) => {
+        if (active) setDemoJobs(jobs);
+      })
+      .catch(() => {
+        if (active) setDemoJobs([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="space-y-8 pb-8 fade-rise">
@@ -55,6 +88,25 @@ export default function Home() {
               </DropdownItem>
             </DropdownMenu>
           </Dropdown>
+          {demoJobs.length ? (
+            <Dropdown>
+              <DropdownTrigger>
+                <Button className="h-11 rounded-xl border border-teal-700 bg-white/90 px-5 font-semibold text-teal-800 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:bg-teal-50 hover:shadow-lg hover:shadow-teal-900/10 active:scale-[0.98]">
+                  View demo results
+                </Button>
+              </DropdownTrigger>
+              <DropdownMenu
+                aria-label="Open a finished demo job"
+                onAction={(key) => router.push(`/jobs/${encodeURIComponent(String(key))}`)}
+              >
+                {demoJobs.map((job) => (
+                  <DropdownItem key={job.job_id} description={describeDemo(job)}>
+                    {WORKFLOW_SHORT_LABELS[job.workflow]} demo
+                  </DropdownItem>
+                ))}
+              </DropdownMenu>
+            </Dropdown>
+          ) : null}
           <Button
             onPress={() => router.push("/docs")}
             className="h-11 rounded-xl border border-teal-700 bg-white/90 px-5 font-semibold text-teal-800 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:bg-teal-50 hover:shadow-lg hover:shadow-teal-900/10 active:scale-[0.98]"

@@ -294,8 +294,38 @@ export function JobStatus({ jobId }: { jobId: string }) {
           ))
         : null}
 
+      {job?.demo ? (
+        <Alert
+          color="primary"
+          variant="flat"
+          title="Demo job"
+          description="This finished job is the site's example for this workflow and is shared by every visitor, so its results are read-only: enrichment and literature verification were run once and cannot be re-run here. Run the same analysis as your own job to change anything."
+          endContent={
+            <Button
+              size="sm"
+              variant="flat"
+              onPress={() =>
+                router.push(
+                  job.workflow === "mir-network"
+                    ? "/network"
+                    : `/run?workflow=${job.workflow ?? "mir-target"}&new=1`,
+                )
+              }
+            >
+              Run your own
+            </Button>
+          }
+        />
+      ) : null}
+
       {job?.status === "succeeded" ? (
-        <JobResults jobId={jobId} mirnaId={job.mirna_id} genome={job.genome} workflow={job.workflow} />
+        <JobResults
+          jobId={jobId}
+          mirnaId={job.mirna_id}
+          genome={job.genome}
+          workflow={job.workflow}
+          readOnly={Boolean(job.demo)}
+        />
       ) : (
         <div className="surface-panel rounded-xl p-4 text-sm text-zinc-600">
           {isFinished

@@ -17,9 +17,11 @@ interface Props {
   mirnaId?: string;
   genome?: string;
   workflow?: WorkflowType;
+  /** A demo job: enrichment and verification can be viewed but not (re-)run. */
+  readOnly?: boolean;
 }
 
-export function JobResults({ jobId, mirnaId, genome, workflow }: Props) {
+export function JobResults({ jobId, mirnaId, genome, workflow, readOnly = false }: Props) {
   const [venn, setVenn] = useState<VennData | null>(null);
   // The job's miRNA records (WT plus any variants), reported by the table's
   // first load. `selected` null = the backend default, the WT records.
@@ -77,7 +79,7 @@ export function JobResults({ jobId, mirnaId, genome, workflow }: Props) {
       </div>
 
       {isNetwork ? (
-        <NetworkPanel jobId={jobId} genome={genome} />
+        <NetworkPanel jobId={jobId} genome={genome} readOnly={readOnly} />
       ) : (
       <Tabs aria-label="Result sections" variant="underlined">
         <Tab key="targets" title="Predicted Targets">
@@ -109,7 +111,7 @@ export function JobResults({ jobId, mirnaId, genome, workflow }: Props) {
 
         {enrichmentOrganism ? (
           <Tab key="enrichment" title="Enrichment">
-            <EnrichmentPanel jobId={jobId} organism={enrichmentOrganism} />
+            <EnrichmentPanel jobId={jobId} organism={enrichmentOrganism} readOnly={readOnly} />
           </Tab>
         ) : null}
       </Tabs>

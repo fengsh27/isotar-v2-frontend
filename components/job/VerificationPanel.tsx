@@ -65,6 +65,9 @@ interface Props {
    *  when none is available), so the network table can show the Literature
    *  column and the graph can mark supported bridges. */
   onResult?: (result: VerificationResult | null) => void;
+  /** A demo job: show the completed verification, offer no run (the backend
+   *  answers 409 for one anyway). */
+  readOnly?: boolean;
 }
 
 const POLL_MS = 3000;
@@ -101,7 +104,7 @@ function tissueLabel(value: string): string {
   return TISSUE_LABELS[value] ? `${TISSUE_LABELS[value]} (${value})` : value;
 }
 
-export function VerificationPanel({ jobId, genome, onResult }: Props) {
+export function VerificationPanel({ jobId, genome, onResult, readOnly = false }: Props) {
   const [config, setConfig] = useState<VerificationConfig | null>(null);
   const [configError, setConfigError] = useState("");
   const [status, setStatus] = useState<VerificationStatus | null>(null);
@@ -235,7 +238,7 @@ export function VerificationPanel({ jobId, genome, onResult }: Props) {
               Download table (.tsv)
             </Button>
           ) : null}
-          {config?.enabled && genomeSupported ? (
+          {config?.enabled && genomeSupported && !readOnly ? (
             <Button
               size="sm"
               color="primary"
