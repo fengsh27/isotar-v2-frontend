@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.17](https://github.com/fengsh27/isotar-v2-frontend/compare/v0.2.16...v0.2.17) (2026-11-29)
+
+
+### Features
+
+* **home:** "View demo results" menu and read-only demo job pages ([a763927](https://github.com/fengsh27/isotar-v2-frontend/commit/a76392707632ac4d3e05c8dca04669536de65019))
+
 ### [0.2.16](https://github.com/fengsh27/isotar-v2-frontend/compare/v0.2.15...v0.2.16) (2026-11-28)
 
 
