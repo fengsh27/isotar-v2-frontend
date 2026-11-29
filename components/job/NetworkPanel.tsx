@@ -27,6 +27,8 @@ interface Props {
   jobId: string;
   /** Job genome; literature verification is offered for human genomes only. */
   genome?: string;
+  /** A demo job: verification can be viewed but not (re-)run. */
+  readOnly?: boolean;
 }
 
 interface Visible {
@@ -125,7 +127,7 @@ function focusOnBase(visible: Visible, base: string): Visible {
   return { nodes, edges, pairs };
 }
 
-export function NetworkPanel({ jobId, genome }: Props) {
+export function NetworkPanel({ jobId, genome, readOnly = false }: Props) {
   const [data, setData] = useState<NetworkResponse | null>(null);
   // Completed literature verification, if any; feeds the Literature column of
   // the pair table and the highlighted bridges of the graph. Read-only here —
@@ -518,7 +520,12 @@ export function NetworkPanel({ jobId, genome }: Props) {
         </div>
       ) : null}
 
-      <VerificationPanel jobId={jobId} genome={genome} onResult={setVerification} />
+      <VerificationPanel
+        jobId={jobId}
+        genome={genome}
+        onResult={setVerification}
+        readOnly={readOnly}
+      />
     </div>
   );
 }

@@ -55,9 +55,12 @@ interface Props {
   jobId: string;
   /** Enrichr organism for this job's species; the selector is locked to it. */
   organism?: string;
+  /** A demo job: show the computed enrichment, offer no run (the backend
+   *  answers 409 for one anyway). */
+  readOnly?: boolean;
 }
 
-export function EnrichmentPanel({ jobId, organism: organismProp }: Props) {
+export function EnrichmentPanel({ jobId, organism: organismProp, readOnly = false }: Props) {
   const [modalOpen, setModalOpen] = useState(false);
   const [organism, setOrganism] = useState(organismProp ?? "Human");
   const [cutoff, setCutoff] = useState("0.05");
@@ -152,6 +155,8 @@ export function EnrichmentPanel({ jobId, organism: organismProp }: Props) {
     summary = `Enrichment computed across ${Object.keys(results.databases).length} database(s)${paramsText ? ` from ${paramsText}` : ""}.`;
   } else if (status?.status === "failed") {
     summary = "The last enrichment run failed.";
+  } else if (readOnly) {
+    summary = "Enrichment was not run on this demo job.";
   } else {
     summary = "Run enrichment analysis on the predicted target genes via Enrichr.";
   }
@@ -166,9 +171,11 @@ export function EnrichmentPanel({ jobId, organism: organismProp }: Props) {
             {active ? " It usually takes about a minute; you can leave this page and come back." : ""}
           </p>
         </div>
-        <Button color="primary" onPress={() => setModalOpen(true)} isDisabled={active}>
-          {status ? "Re-run Enrichment" : "Run Enrichment Analysis"}
-        </Button>
+        {readOnly ? null : (
+          <Button color="primary" onPress={() => setModalOpen(true)} isDisabled={active}>
+            {status ? "Re-run Enrichment" : "Run Enrichment Analysis"}
+          </Button>
+        )}
       </div>
 
       {loadError ? (

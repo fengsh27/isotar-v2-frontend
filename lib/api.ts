@@ -7,6 +7,8 @@ import type {
   EnrichmentResult,
   EnrichmentRunRequest,
   EnrichmentRunResponse,
+  DemoJob,
+  DemoJobsResponse,
   JobRecord,
   JobResultsParams,
   JobResultsResponse,
@@ -158,6 +160,12 @@ export async function createNetworkJob(
 
 export async function getJob(jobId: string): Promise<JobRecord> {
   return fetchJson<JobRecord>(`/api/v1/jobs/${encodeURIComponent(jobId)}`);
+}
+
+/** The server's registered demo jobs, one per workflow; `[]` when none. */
+export async function getDemoJobs(): Promise<DemoJob[]> {
+  const body = await fetchJson<DemoJobsResponse>("/api/v1/jobs/demo");
+  return body.demo_jobs ?? [];
 }
 
 export async function getNetwork(

@@ -480,10 +480,35 @@ export interface JobWarning {
   message: string;
 }
 
+/** One entry of `GET /api/v1/jobs/demo`: a finished job the server's
+ *  administrator registered as the example for its workflow
+ *  (`python3.6 -m app_v1.demo_jobs mark <job_id>` in the backend). The list is
+ *  per server and empty until something is registered. */
+export interface DemoJob {
+  workflow: WorkflowType;
+  job_id: string;
+  mirna_id?: string;
+  mirna_ids?: string[];
+  genome?: string;
+  tools?: string[];
+  pair_count?: number;
+  modifications?: string[];
+  shift?: string | null;
+  finished_at?: number;
+}
+
+export interface DemoJobsResponse {
+  demo_jobs: DemoJob[];
+}
+
 export interface JobRecord {
   job_id: string;
   /** Present only when the backend found a problem with the results. */
   warnings?: JobWarning[];
+  /** True for a registered demo job: shared by every visitor and read-only on
+   *  the backend (delete, kill, enrichment and verification answer 409), so the
+   *  page shows a banner and hides those actions. */
+  demo?: boolean;
   task_id: string;
   status: JobStatusValue;
   step?: JobStepValue;
