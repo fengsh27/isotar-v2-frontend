@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.19](https://github.com/fengsh27/isotar-v2-frontend/compare/v0.2.18...v0.2.19) (2026-11-29)
+
+
+### Features
+
+* **wizard:** human/hg38 by default, example targets and pairs, no bottom start button ([9777915](https://github.com/fengsh27/isotar-v2-frontend/commit/97779154af0f4fcd49cfd6b69f1e0ea84f1541a8))
+
 ### [0.2.18](https://github.com/fengsh27/isotar-v2-frontend/compare/v0.2.17...v0.2.18) (2026-11-29)
 
 
