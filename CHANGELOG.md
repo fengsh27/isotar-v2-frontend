@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.20](https://github.com/fengsh27/isotar-v2-frontend/compare/v0.2.19...v0.2.20) (2026-11-30)
+
+
+### Features
+
+* **network:** column header above the ceRNA pairs box; gene formats in its description ([c9361a3](https://github.com/fengsh27/isotar-v2-frontend/commit/c9361a3a5a148e121693f6ba8e39c507a52ff90d))
+
 ### [0.2.19](https://github.com/fengsh27/isotar-v2-frontend/compare/v0.2.18...v0.2.19) (2026-11-29)
 
 
