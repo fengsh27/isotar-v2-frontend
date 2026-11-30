@@ -206,6 +206,11 @@ export interface TargetValidationResult {
   symbol?: string | null;
   refseq_count?: number;
   reason?: string | null;
+  /** lncRNA validation (backend >= 0.3.41): the gene id(s) the target names
+   *  (a symbol can name alternate-locus copies) and how many transcripts it
+   *  selects (1 for a transcript id). `symbol` and `reason` apply too. */
+  genes?: string[];
+  transcript_count?: number;
 }
 
 export interface TargetValidationResponse {

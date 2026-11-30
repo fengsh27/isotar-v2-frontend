@@ -4,7 +4,9 @@
 //                FBgn0039044, WBGene00000467). RefSeq accessions are refused
 //                here even though the backend API still takes them (scripts
 //                and the network pairs box use them).
-//   mir-lncrna:  Ensembl transcript/gene ids (ENST/ENSG/ENSMUST/…), FlyBase
+//   mir-lncrna:  lncRNA gene symbols (MALAT1; backend >= 0.3.41, resolved
+//                case-insensitively to the gene's transcripts), Ensembl
+//                transcript/gene ids (ENST/ENSG/ENSMUST/…), FlyBase
 //                (FBtr/FBgn), or WormBase names (Y51H4A.27, WBGene…).
 
 const REFSEQ_RE = /^[NX][MR]_\d+(\.\d+)?$/i;
