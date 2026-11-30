@@ -35,11 +35,12 @@ one job. The WT is always included.
 
 ## 3. ceRNA pairs
 
-Paste one pair per line, up to **100 pairs**. Each line has up to five columns:
+Paste one pair per line, up to **100 pairs**. Each line has up to five columns, shown as a header
+above the box:
 
 | Column | Required | Format |
 | --- | --- | --- |
-| Gene | yes | Gene symbol (`TP53`) or RefSeq ID (`NM_000546`) |
+| Gene | yes | Gene label (`TP53`), Ensembl gene ID (`ENSG00000141510`) or Ensembl transcript ID (`ENST00000269305`); RefSeq IDs (`NM_000546`) also work |
 | lncRNA | yes | Ensembl **transcript** ID (`ENST…`) |
 | corr(miRNA, gene) | no | A number from 0 to 1 |
 | corr(miRNA, lncRNA) | no | A number from 0 to 1 |
@@ -53,7 +54,7 @@ QKI, ENST00000651976, 0.62, 0.55, 0.71
 FMO2, ENST00000668474, , 0.48, 0.66
 ```
 
-- A **header row** as the first line is ignored.
+- A **header row** as the first line is ignored when its first two columns are `gene` and `lncRNA`.
 - **Leave a correlation empty** (keep its comma) and it counts as 1, so that pair is ranked on
   prediction agreement alone. Above, FMO2's corr(miRNA, gene) is empty.
 - Correlations are **magnitudes**: a negative value is read as its absolute value. A value above 1
