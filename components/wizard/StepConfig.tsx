@@ -22,15 +22,29 @@ const MATCH_LABEL: Partial<Record<NonNullable<TargetValidationResult["matched_by
   ensembl_gene: "Ensembl gene",
   ensembl_transcript: "Ensembl transcript",
   accession: "RefSeq",
+  // lncRNA validation
+  transcript: "transcript",
+  gene: "gene",
 };
 
-/** "Ensembl gene → TP53 · 25 RefSeq isoforms", or the backend's reason. */
+/** Gene: "Ensembl gene → TP53 · 25 RefSeq isoforms". lncRNA: "gene label →
+ *  ENSG00000251562 (MALAT1) · 73 transcripts". Or the backend's reason. */
 function describeResolution(r: TargetValidationResult): string {
   if (!r.valid) return r.reason || "not found";
   const parts = [r.matched_by ? MATCH_LABEL[r.matched_by] ?? r.matched_by : "found"];
-  if (r.symbol) parts[0] += ` → ${r.symbol}`;
+  if (r.genes?.length) {
+    // lncRNA: name the gene id(s) the token selects, with the symbol when the
+    // token itself was not the symbol.
+    const ids = r.genes.join(", ");
+    parts[0] += ` → ${ids}${r.symbol && r.matched_by !== "symbol" ? ` (${r.symbol})` : ""}`;
+  } else if (r.symbol) {
+    parts[0] += ` → ${r.symbol}`;
+  }
   if (r.refseq_count !== undefined) {
     parts.push(`${r.refseq_count} RefSeq isoform${r.refseq_count === 1 ? "" : "s"}`);
+  }
+  if (r.transcript_count !== undefined) {
+    parts.push(`${r.transcript_count} transcript${r.transcript_count === 1 ? "" : "s"}`);
   }
   return parts.join(" · ");
 }
@@ -121,13 +135,13 @@ export function StepConfig() {
     ? {
         sectionTitle: "Select Target (optional)",
         sectionSubtitle:
-          "Filter by Ensembl transcript ID (e.g. ENST00000761542) or gene ID (e.g. ENSG00000299200)",
-        textareaLabel: "Transcript / Gene IDs",
-        placeholder: "ENST00000761542\nENSG00000299200",
-        description: `One target per line (or comma-separated). Ensembl transcript IDs (e.g. ENST00000761542) or gene IDs (e.g. ENSG00000299200). Up to ${MAX_TARGETS} targets. Leave blank to run against all predicted targets.`,
-        malformedTitleSuffix: "look like an Ensembl / FlyBase / WormBase ID",
+          "Filter by gene label (e.g. MALAT1), Ensembl gene ID (e.g. ENSG00000251562) or transcript ID (e.g. ENST00000534336)",
+        textareaLabel: "Gene Labels / Ensembl IDs",
+        placeholder: "MALAT1\nENSG00000251562\nENST00000534336",
+        description: `One target per line (or comma-separated). Gene labels (e.g. MALAT1, NEAT1), Ensembl gene IDs (e.g. ENSG00000251562) or transcript IDs (e.g. ENST00000534336). A gene label or gene ID selects every transcript of the gene; a transcript ID selects only that isoform. Only lncRNAs with an official symbol can be given by label; the rest need their Ensembl ID. Up to ${MAX_TARGETS} targets. Leave blank to run against all predicted targets.`,
+        malformedTitleSuffix: "look like a gene label or an Ensembl / FlyBase / WormBase ID",
         notFoundHint:
-          "Remove or replace not-found targets before continuing. Only Ensembl transcript IDs (e.g. ENST00000761542) and gene IDs (e.g. ENSG00000299200) present in the reference are accepted.",
+          "Remove or replace not-found targets before continuing. Only gene labels and Ensembl transcript / gene IDs present in this species' lncRNA reference are accepted; an lncRNA without an official symbol must be given by its Ensembl ID.",
       }
     : {
         sectionTitle: "Select Target (optional)",
@@ -153,11 +167,12 @@ export function StepConfig() {
   // can't know about not-found without a Check Validation click, but any
   // known invalidity is enough to gate the Next button.
   const hasInvalidTargets = malformedTargets.length > 0 || invalidCount > 0;
-  // Gene validation on a current backend says what each target resolved to;
-  // lncRNA validation and older backends return only valid / not found.
-  const hasResolutionDetail =
-    !isLncrnaWorkflow &&
-    (validationResults ?? []).some((r) => r.refseq_count !== undefined || r.reason);
+  // A current backend says what each target resolved to (RefSeq isoform count
+  // for genes, gene id(s) and transcript count for lncRNAs); older backends
+  // return only valid / not found, shown as plain chips.
+  const hasResolutionDetail = (validationResults ?? []).some(
+    (r) => r.refseq_count !== undefined || r.transcript_count !== undefined || r.reason,
+  );
 
   return (
     <section className="space-y-6">
