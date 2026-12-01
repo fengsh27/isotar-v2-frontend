@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { useEffect, useRef, useState } from "react";
 import { Button, Input, Spinner } from "@heroui/react";
 
@@ -19,6 +21,8 @@ interface Props {
   onVennData?: (venn: VennData) => void;
   /** Reports the job's records (once per load) so the parent can offer a selector. */
   onSequences?: (sequences: SequenceInfo[]) => void;
+  /** Shown at the right end of the filter row (e.g. "Compare with WT"). */
+  action?: ReactNode;
 }
 
 function SortIcon({ active, order }: { active: boolean; order: SortOrder }) {
@@ -26,7 +30,13 @@ function SortIcon({ active, order }: { active: boolean; order: SortOrder }) {
   return <span className="text-teal-600">{order === "asc" ? "↑" : "↓"}</span>;
 }
 
-export function PredictedGenesTable({ jobId, sequences = null, onVennData, onSequences }: Props) {
+export function PredictedGenesTable({
+  jobId,
+  sequences = null,
+  onVennData,
+  onSequences,
+  action,
+}: Props) {
   const [filterInput, setFilterInput] = useState("");
   const [keyword, setKeyword] = useState("");
   const [sortBy, setSortBy] = useState<SortBy>("tool_count");
@@ -146,6 +156,7 @@ export function PredictedGenesTable({ jobId, sequences = null, onVennData, onSeq
             )}
           </p>
         ) : null}
+        {action ? <div className="ml-auto">{action}</div> : null}
       </div>
 
       {error ? (

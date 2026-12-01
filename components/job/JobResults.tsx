@@ -49,6 +49,13 @@ export function JobResults({ jobId, mirnaId, genome, workflow, readOnly = false 
   const compareVariant = compare ? byId.get(compare.variant) : undefined;
   const shownLabel =
     selected && selected.length === 1 ? byId.get(selected[0])?.label : undefined;
+  // A single variant on screen can be compared with its own wild type; the
+  // button lives in the table's filter row, not in the sequence selector.
+  const shownVariant =
+    selected && selected.length === 1 ? byId.get(selected[0]) : undefined;
+  const variantWt = shownVariant?.is_variant
+    ? sequences.find((s) => !s.is_variant && s.base_id === shownVariant.base_id)
+    : undefined;
 
   return (
     <section className="surface-panel rounded-2xl p-4">
@@ -94,7 +101,16 @@ export function JobResults({ jobId, mirnaId, genome, workflow, readOnly = false 
               />
             ) : null}
             {compare && compareWt && compareVariant ? (
-              <CompareTable jobId={jobId} wt={compareWt} variant={compareVariant} />
+              <CompareTable
+                jobId={jobId}
+                wt={compareWt}
+                variant={compareVariant}
+                action={
+                  <Button size="sm" variant="flat" onPress={() => setCompare(null)}>
+                    Back to variant
+                  </Button>
+                }
+              />
             ) : (
               <>
                 {venn ? <VennDiagram venn={venn} /> : null}
@@ -103,6 +119,21 @@ export function JobResults({ jobId, mirnaId, genome, workflow, readOnly = false 
                   sequences={selected}
                   onVennData={setVenn}
                   onSequences={handleSequences}
+                  action={
+                    shownVariant && variantWt ? (
+                      <Button
+                        size="sm"
+                        color="primary"
+                        variant="flat"
+                        title={`Compare ${shownVariant.label} with the wild type`}
+                        onPress={() =>
+                          setCompare({ wt: variantWt.sequence, variant: shownVariant.sequence })
+                        }
+                      >
+                        Compare with WT
+                      </Button>
+                    ) : null
+                  }
                 />
               </>
             )}

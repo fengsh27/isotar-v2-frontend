@@ -22,8 +22,9 @@ interface Props {
  * Picks which of a job's miRNA records the results show. A job with a shift
  * or modification runs the wild type and each variant as separate records and
  * the backend never merges their predictions, so the table, the Venn/UpSet
- * plots and the enrichment input always describe one real sequence. Each
- * variant also offers a comparison against its wild type.
+ * plots and the enrichment input always describe one real sequence. Comparing
+ * a variant with its wild type is offered from the variant's own table
+ * ("Compare with WT"), so the variant's chip stays active while comparing.
  */
 export function SequenceSelector({ sequences, selected, compare, onSelect, onCompare }: Props) {
   // Group by miRNA, WT first (the backend already orders them that way).
@@ -37,7 +38,7 @@ export function SequenceSelector({ sequences, selected, compare, onSelect, onCom
   const shown = new Set(selected ?? wtIds);
 
   function isActive(s: SequenceInfo): boolean {
-    return compare === null && shown.has(s.sequence);
+    return compare ? compare.variant === s.sequence : shown.has(s.sequence);
   }
 
   return (
@@ -52,7 +53,6 @@ export function SequenceSelector({ sequences, selected, compare, onSelect, onCom
       </div>
 
       {Array.from(groups.entries()).map(([baseId, records]) => {
-        const wt = records.find((r) => !r.is_variant);
         return (
           <div key={baseId} className="flex flex-wrap items-center gap-2">
             {groups.size > 1 ? (
@@ -73,26 +73,6 @@ export function SequenceSelector({ sequences, selected, compare, onSelect, onCom
                 >
                   <span className="font-mono text-xs">{r.variant}</span>
                 </Button>
-                {r.is_variant && wt ? (
-                  <Button
-                    size="sm"
-                    radius="full"
-                    color={
-                      compare?.variant === r.sequence && compare.wt === wt.sequence
-                        ? "primary"
-                        : "default"
-                    }
-                    variant={
-                      compare?.variant === r.sequence && compare.wt === wt.sequence
-                        ? "solid"
-                        : "light"
-                    }
-                    title={`Compare ${r.label} against the wild type`}
-                    onPress={() => onCompare({ wt: wt.sequence, variant: r.sequence })}
-                  >
-                    <span className="text-xs">vs WT</span>
-                  </Button>
-                ) : null}
               </span>
             ))}
           </div>

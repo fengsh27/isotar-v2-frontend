@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { useEffect, useRef, useState } from "react";
 import { Button, Input, Spinner } from "@heroui/react";
 
@@ -39,6 +41,8 @@ interface Props {
   jobId: string;
   wt: SequenceInfo;
   variant: SequenceInfo;
+  /** Shown at the right end of the filter row (e.g. "Back to variant"). */
+  action?: ReactNode;
 }
 
 function SortIcon({ active, order }: { active: boolean; order: SortOrder }) {
@@ -87,7 +91,7 @@ function ToolChips({
  * as shared / gained / lost / changed. "Lost" means the tools no longer
  * predict the site for the variant, which is not evidence of no binding.
  */
-export function CompareTable({ jobId, wt, variant }: Props) {
+export function CompareTable({ jobId, wt, variant, action }: Props) {
   const [filterInput, setFilterInput] = useState("");
   const [keyword, setKeyword] = useState("");
   const [status, setStatus] = useState<CompareStatus | null>(null);
@@ -243,6 +247,7 @@ export function CompareTable({ jobId, wt, variant }: Props) {
             {total !== 1 ? "es" : ""}
           </p>
         ) : null}
+        {action ? <div className="ml-auto">{action}</div> : null}
       </div>
 
       {error ? (
