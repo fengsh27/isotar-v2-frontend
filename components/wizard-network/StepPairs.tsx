@@ -14,6 +14,7 @@ import {
   CORR_LABELS,
   DEFAULT_CORR,
   effectiveCorr,
+  exampleHasCorrelations,
   examplePairs,
   examplePairsText,
   parsePairs,
@@ -255,9 +256,10 @@ export function StepPairs() {
         {showsExample && exampleSet ? (
           <p className="text-xs text-zinc-600">
             Example pairs, well-studied genes with well-known lncRNAs:{" "}
-            {exampleSet.map((pair) => `${pair.gene}–${pair.lncrnaLabel}`).join(", ")}.
-            Correlations are left blank (scored as 1); add your own measurements for a
-            meaningful score.
+            {exampleSet.map((pair) => `${pair.gene}–${pair.lncrnaLabel}`).join(", ")}.{" "}
+            {exampleHasCorrelations(exampleSet)
+              ? "They go with the example miRNA from the previous step (hsa-miR-101-3p), which bridges all of them. The correlations are illustrative numbers, not measurements, so the score has something to work with; a blank one is scored as 1. Replace them with your own data for a meaningful ranking."
+              : "Correlations are left blank (scored as 1); add your own measurements for a meaningful score."}
           </p>
         ) : null}
 

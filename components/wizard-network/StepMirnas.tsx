@@ -5,6 +5,8 @@ import { Alert, Button, Chip, Spinner } from "@heroui/react";
 
 import { MAX_NETWORK_MIRNAS } from "@/lib/constants";
 import { loadMirnaDataset, speciesLabel, type MirnaDataset } from "@/lib/mirnaData";
+import { exampleMirna } from "@/lib/networkExample";
+import { genomeFor } from "@/lib/runtime";
 import { useNetworkWizardStore } from "@/stores/networkWizardStore";
 
 import { NetworkVariantsSection, useVariantsValidity } from "./NetworkVariantsSection";
@@ -16,8 +18,14 @@ export function StepMirnas() {
   const toggleMirna = useNetworkWizardStore((state) => state.toggleMirna);
   const setSelectedMirnas = useNetworkWizardStore((state) => state.setSelectedMirnas);
   const setPreId = useNetworkWizardStore((state) => state.setPreId);
+  const humanReference = useNetworkWizardStore((state) => state.humanReference);
+  const applyMirnaExample = useNetworkWizardStore((state) => state.applyMirnaExample);
   const back = useNetworkWizardStore((state) => state.back);
   const next = useNetworkWizardStore((state) => state.next);
+
+  // The example that goes with the Pairs step's example pairs (hg38 only);
+  // offered once the catalog confirms the miRNA exists for this species.
+  const example = exampleMirna(genomeFor(species, humanReference));
 
   const [dataset, setDataset] = useState<MirnaDataset | null>(null);
   const [loading, setLoading] = useState(false);
@@ -148,6 +156,30 @@ export function StepMirnas() {
                   {id}
                 </Chip>
               ))}
+            </div>
+          ) : null}
+
+          {example && example.mirnaId in dataset ? (
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <Button
+                size="sm"
+                variant="flat"
+                isDisabled={selectedMirnas[0] === example.mirnaId && preIds[example.mirnaId] === example.preId}
+                onPress={() => applyMirnaExample(example.mirnaId, example.preId, example.variants)}
+              >
+                Load example miRNA
+              </Button>
+              {selectedMirnas[0] === example.mirnaId ? (
+                <span className="text-zinc-600">
+                  Example: {example.summary} Use <strong>Load example pairs</strong> on the next
+                  step for a network that is known to populate.
+                </span>
+              ) : (
+                <span className="text-zinc-500">
+                  Fills in a miRNA whose example pairs (next step) are known to give a populated
+                  network.
+                </span>
+              )}
             </div>
           ) : null}
 
