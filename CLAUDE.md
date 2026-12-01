@@ -494,7 +494,9 @@ What it shows is workflow-dependent:
   `/result` response lists them in `sequences` and shows the WT records by
   default. When there is more than one, `JobResults` mounts `SequenceSelector`
   above the table; picking a record re-queries the table and the Venn/UpSet
-  for that record only (`sequence` parameter), and "vs WT" swaps the table for
+  for that record only (`sequence` parameter). While a variant is shown,
+  "Compare with WT" at the right of the table's filter row (the tables'
+  `action` prop; "Back to variant" returns) swaps the table for
   `CompareTable` (`view=compare`), which classifies every target as shared /
   gained / lost / changed. "Lost" is worded as "no longer predicted", never as
   evidence of no binding. Enrichment of the job's own genes uses the WT
