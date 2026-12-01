@@ -7,7 +7,7 @@ import { Providers } from "@/app/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "isoTar",
+  title: "isoTar 2",
   description: "miRNA-centered target prediction and enrichment analysis",
 };
 
@@ -27,7 +27,7 @@ export default function RootLayout({
               <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-1">
                 <Link href="/" className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-zinc-900">
                   <span className="inline-block h-3 w-3 rounded-full bg-teal-600" />
-                  isoTar
+                  isoTar 2
                 </Link>
                 <MainNav />
               </div>
@@ -36,7 +36,7 @@ export default function RootLayout({
             <main className="mx-auto w-full max-w-6xl px-5 pb-8 pt-3">{children}</main>
 
             <footer className="mx-auto mt-8 w-full max-w-6xl px-5 pb-6 text-center text-xs text-zinc-400">
-              isoTar v{process.env.NEXT_PUBLIC_APP_VERSION}
+              isoTar 2 · frontend {process.env.NEXT_PUBLIC_APP_VERSION}
             </footer>
           </div>
         </Providers>

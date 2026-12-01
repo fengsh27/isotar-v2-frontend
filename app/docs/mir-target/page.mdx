@@ -1,11 +1,11 @@
 import { Callout } from "@/components/docs/Callout";
 import { TutorialVideo } from "@/components/docs/TutorialVideo";
 
-export const metadata = { title: "miR-Target Prediction · isoTar docs" };
+export const metadata = { title: "miR-Target Prediction · isoTar 2 docs" };
 
 # miR-Target Prediction
 
-miR-Target predicts which genes a miRNA targets. isoTar runs the prediction tools you choose against
+miR-Target predicts which genes a miRNA targets. isoTar 2 runs the prediction tools you choose against
 the 3′ UTRs of the species, lists every predicted target with the tools that predict it, and shows
 where the tools agree. For human, mouse and rat it can then test the predicted genes for pathway and
 gene-set enrichment.
@@ -108,7 +108,7 @@ The **Predicted Targets** tab has three parts:
   tools; click a column header to re-sort, and use the filter box to search by gene label, Ensembl
   ID, gene name or tool.
 
-  isoTar predicts on RefSeq 3′ UTRs, so a gene can appear once per RefSeq isoform, with the same
+  isoTar 2 predicts on RefSeq 3′ UTRs, so a gene can appear once per RefSeq isoform, with the same
   label and Ensembl gene ID. The Ensembl transcript ID is shown only when it is the exact equivalent
   of that RefSeq transcript, and is "—" otherwise (common outside human, mouse, fly and worm). The
   RefSeq ID of every row is in the downloaded `predictions.csv` (`gene_id`), next to
@@ -140,7 +140,7 @@ variant does not bind it.
 />
 
 Enrichment asks which pathways and gene sets are over-represented among the predicted target genes.
-It is available for **miR-Target jobs on human, mouse and rat**. isoTar submits the predicted genes
+It is available for **miR-Target jobs on human, mouse and rat**. isoTar 2 submits the predicted genes
 to [Enrichr](https://maayanlab.cloud/Enrichr/).
 
 1. Open the **Enrichment** tab of a finished job and click **Run Enrichment Analysis**.

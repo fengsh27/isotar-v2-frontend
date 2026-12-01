@@ -1,10 +1,10 @@
 import { Callout } from "@/components/docs/Callout";
 
-export const metadata = { title: "Getting started · isoTar docs" };
+export const metadata = { title: "Getting started · isoTar 2 docs" };
 
 # Getting started
 
-isoTar predicts the targets of a microRNA by running several prediction tools and combining their
+isoTar 2 predicts the targets of a microRNA by running several prediction tools and combining their
 results, so you can see which targets the tools agree on. It also scores candidate ceRNA axes
 (gene ↔ miRNA ↔ lncRNA) and checks them against the published literature.
 
@@ -31,7 +31,7 @@ tutorial videos: [miR-Target & enrichment](/docs/mir-target) and
 2. **Choose the miRNA** from the catalog for that species (type part of the name, e.g. `miR-21`).
    In miR-Target and miR-LncRNA you can instead enter your own mature sequence (17–30 nt) with a name.
 3. **Optionally change the miRNA.** A *shift* moves the mature sequence along its precursor; a
-   *modification* changes single positions (e.g. an editing site). isoTar then predicts the
+   *modification* changes single positions (e.g. an editing site). isoTar 2 then predicts the
    wild type and the variant side by side.
 4. **Choose prediction tools** (miR-Target and miR-LncRNA). The network workflow always runs every
    tool available for the species, so its scores are comparable between jobs.
@@ -40,12 +40,12 @@ tutorial videos: [miR-Target & enrichment](/docs/mir-target) and
 
 ## Supported species and tools
 
-isoTar covers 10 species: human, mouse, rat, rhesus macaque, chimpanzee, dog, gray short-tailed
+isoTar 2 covers 10 species: human, mouse, rat, rhesus macaque, chimpanzee, dog, gray short-tailed
 opossum, zebrafish, fruit fly and *C. elegans*.
 
 It runs six prediction tools: **miRanda, miRmap, TargetScan, RNAhybrid, PITA** and **DMISO**.
 TargetScan has two limits, because it scores against its own precomputed 3′ UTR alignments instead
-of isoTar's reference sequences:
+of isoTar 2's reference sequences:
 
 - It is available only for **human, mouse, fruit fly, zebrafish** and ***C. elegans***.
 - It never runs on **lncRNAs**: miR-LncRNA jobs and the lncRNA side of network jobs use the other
