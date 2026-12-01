@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.21](https://github.com/fengsh27/isotar-v2-frontend/compare/v0.2.20...v0.2.21) (2026-12-01)
+
+
+### Features
+
+* **network:** "Load example miRNA" matched to example pairs with correlations ([1f3e4db](https://github.com/fengsh27/isotar-v2-frontend/commit/1f3e4dbdbc163493635fc92d9d8887ed61dc30c8))
+* **targets:** accept lncRNA gene labels in miR-LncRNA Select Target ([8b52e56](https://github.com/fengsh27/isotar-v2-frontend/commit/8b52e56db642a8fc1898028172f545586d52bd42))
+* **wizard:** show an estimated runtime and suggest a target filter ([7208c5e](https://github.com/fengsh27/isotar-v2-frontend/commit/7208c5e0c81cc85370ffd5515796e9e25ce786b9))
+
 ### [0.2.20](https://github.com/fengsh27/isotar-v2-frontend/compare/v0.2.19...v0.2.20) (2026-11-30)
 
 
