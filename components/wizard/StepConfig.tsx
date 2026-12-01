@@ -12,8 +12,10 @@ import {
   parseTargets,
   targetExampleSet,
 } from "@/lib/targets";
+import { wizardEstimatePayload } from "@/lib/runtime";
 import type { TargetValidationResult } from "@/lib/types";
 import { useWizardStore } from "@/stores/wizardStore";
+import { RuntimeEstimate } from "@/components/wizard/RuntimeEstimate";
 
 const MAX_TARGETS = 100;
 
@@ -61,6 +63,13 @@ export function StepConfig() {
   const workflow = useWizardStore((state) => state.workflow);
   const species = useWizardStore((state) => state.species);
   const humanReference = useWizardStore((state) => state.humanReference);
+  // Inputs of the runtime estimate that this step does not otherwise show.
+  const wizardTools = useWizardStore((state) => state.tools);
+  const useCustomMirnaSeq = useWizardStore((state) => state.useCustomMirnaSeq);
+  const customMirnaSeq = useWizardStore((state) => state.customMirnaSeq);
+  const modifications = useWizardStore((state) => state.modifications);
+  const shiftLeft = useWizardStore((state) => state.shiftLeft);
+  const shiftRight = useWizardStore((state) => state.shiftRight);
   const next = useWizardStore((state) => state.next);
   const back = useWizardStore((state) => state.back);
 
@@ -188,6 +197,23 @@ export function StepConfig() {
         <strong>{maxRuntime}</strong>, output format{" "}
         <strong>{outputFormat === "standard" ? "Standard" : "Extended"}</strong>.
       </p>
+
+      <RuntimeEstimate
+        payload={wizardEstimatePayload({
+          workflow,
+          species,
+          humanReference,
+          tools: wizardTools,
+          cores,
+          useCustomMirnaSeq,
+          customMirnaSeq,
+          modifications,
+          shiftLeft,
+          shiftRight,
+          targetGeneIds,
+        })}
+        suggestTargets={supportsTargets}
+      />
 
       <Accordion variant="splitted">
         <AccordionItem

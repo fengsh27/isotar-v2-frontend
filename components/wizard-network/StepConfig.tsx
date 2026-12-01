@@ -3,13 +3,21 @@
 import { Accordion, AccordionItem, Button, Input } from "@heroui/react";
 
 import { MAX_CORES_PER_JOB } from "@/lib/constants";
+import { networkEstimatePayload } from "@/lib/runtime";
 import { useNetworkWizardStore } from "@/stores/networkWizardStore";
+import { RuntimeEstimate } from "@/components/wizard/RuntimeEstimate";
 
 export function StepConfig() {
   const cores = useNetworkWizardStore((state) => state.cores);
   const setCores = useNetworkWizardStore((state) => state.setCores);
   const next = useNetworkWizardStore((state) => state.next);
   const back = useNetworkWizardStore((state) => state.back);
+  // Inputs of the runtime estimate (total only for a network job).
+  const species = useNetworkWizardStore((state) => state.species);
+  const humanReference = useNetworkWizardStore((state) => state.humanReference);
+  const selectedMirnas = useNetworkWizardStore((state) => state.selectedMirnas);
+  const variants = useNetworkWizardStore((state) => state.variants);
+  const pairsText = useNetworkWizardStore((state) => state.pairsText);
 
   return (
     <section className="space-y-6">
@@ -23,6 +31,18 @@ export function StepConfig() {
       <p className="rounded-xl border border-zinc-200 bg-zinc-50/90 px-4 py-3 text-sm text-zinc-700">
         Visible defaults: <strong>{cores}</strong> cores.
       </p>
+
+      <RuntimeEstimate
+        totalOnly
+        payload={networkEstimatePayload({
+          species,
+          humanReference,
+          cores,
+          selectedMirnas,
+          variants,
+          pairsText,
+        })}
+      />
 
       <Accordion variant="splitted">
         <AccordionItem

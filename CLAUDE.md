@@ -394,6 +394,21 @@ rather than writing a second parser or validator.
 
 ---
 
+### Runtime estimate
+
+`components/wizard/RuntimeEstimate.tsx` posts the job as configured so far to
+`POST /api/v1/jobs/estimate` (backend >= 0.3.41; a 404 or error just hides the
+panel) and shows rough compute time: per tool and in total in the miR-Target /
+miR-LncRNA Configuration step, total only in the Network Configuration step,
+and a one-line `compact` form in both Review steps. `lib/runtime.ts` builds the
+body from the stores (`wizardEstimatePayload`, `networkEstimatePayload`: genome
+resolved as in `toJobPayload`, variant and target counts, pairs always
+restricting) and formats durations coarsely (`formatRoughDuration`: "under a
+minute", "about 10 min", "about 1.5 h"). When no target is given and the total
+exceeds `LONG_JOB_SECONDS` (1 h) the panel suggests Select Target and shows the
+total without RNAhybrid. The estimate is advisory: it never gates Next or Run,
+and the panel re-fetches (debounced) whenever the serialised payload changes.
+
 ## 7. UX Rules (Strict)
 
 LLM-generated UI code MUST follow these rules:

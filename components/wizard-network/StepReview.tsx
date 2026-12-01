@@ -16,7 +16,9 @@ import { trackJobId } from "@/lib/jobStorage";
 import { evaluateOperationState } from "@/lib/operation";
 import { parsePairs } from "@/lib/pairs";
 import type { NetworkVariantSpec } from "@/lib/types";
+import { networkEstimatePayload } from "@/lib/runtime";
 import { useNetworkWizardStore } from "@/stores/networkWizardStore";
+import { RuntimeEstimate } from "@/components/wizard/RuntimeEstimate";
 
 function describeVariantSpec(spec: NetworkVariantSpec): string {
   const parts: string[] = [];
@@ -253,6 +255,17 @@ export function StepReview() {
         <p>
           <strong>Configuration:</strong> {cores} cores
         </p>
+        <RuntimeEstimate
+          compact
+          payload={networkEstimatePayload({
+            species,
+            humanReference,
+            cores,
+            selectedMirnas,
+            variants,
+            pairsText,
+          })}
+        />
       </div>
 
       <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-4">
