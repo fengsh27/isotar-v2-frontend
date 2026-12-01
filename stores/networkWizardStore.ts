@@ -8,6 +8,7 @@ import {
   networkToolsForSpecies,
   SPECIES_OPTIONS,
 } from "@/lib/constants";
+import type { ExampleVariant } from "@/lib/networkExample";
 import { evaluateOperationState, type ModificationInput } from "@/lib/operation";
 import { parsePairs, toPairPayload } from "@/lib/pairs";
 import type { CreateNetworkJobPayload, NetworkVariantSpec } from "@/lib/types";
@@ -64,6 +65,9 @@ interface NetworkWizardState {
   toggleMirna: (id: string) => void;
   setSelectedMirnas: (ids: string[]) => void;
   setPreId: (mirnaId: string, preId: string) => void;
+  /** Replace the selection with the example miRNA, its precursor and its
+   *  variant editors in one step (the miRNA step's "Load example miRNA"). */
+  applyMirnaExample: (mirnaId: string, preId: string, variants: ExampleVariant[]) => void;
   addVariant: (mirnaId: string) => void;
   removeVariant: (mirnaId: string, key: string) => void;
   updateVariant: (
@@ -148,6 +152,14 @@ export const useNetworkWizardStore = create<NetworkWizardState>((set, get) => ({
     }),
   setPreId: (mirnaId, preId) =>
     set((state) => ({ preIds: { ...state.preIds, [mirnaId]: preId } })),
+  applyMirnaExample: (mirnaId, preId, variants) =>
+    set({
+      selectedMirnas: [mirnaId],
+      preIds: { [mirnaId]: preId },
+      variants: variants.length
+        ? { [mirnaId]: variants.map((v) => ({ ...makeEmptyVariant(), ...v })) }
+        : {},
+    }),
   addVariant: (mirnaId) =>
     set((state) => ({
       variants: {

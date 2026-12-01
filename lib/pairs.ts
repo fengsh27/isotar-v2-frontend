@@ -178,20 +178,50 @@ export function toPairPayload(pair: ParsedPair): NetworkPairInput {
 }
 
 /** Ready-made ceRNA pairs for the Pairs step's "Load example pairs" button,
- *  keyed by genome. Well-studied genes with well-known lncRNAs, each lncRNA
- *  given as a transcript present in both the hg19 and hg38 references (pairs
- *  need a transcript, not a gene id). Chosen from a 10 x 8 grid run against
- *  hsa-miR-21-5p, let-7a-5p, miR-155-5p, miR-101-3p and miR-1-3p with every
- *  tool: each of those miRNAs bridges at least one of these pairs. Correlations
- *  are left blank on purpose -- they are measurements, and an example must not
- *  pretend to have them. Genomes without a set get no button. */
+ *  keyed by genome (pairs need a transcript, not a gene id). Genomes without a
+ *  set get no button.
+ *
+ *  hg38: the set that goes with the miRNA step's example, hsa-miR-101-3p (see
+ *  lib/networkExample.ts). Documented miR-101 targets paired with well-known
+ *  lncRNAs, each on the transcript the genome-wide lncRNA run supports best
+ *  (the same pairs as the server's demo network job): all eight bridge, with
+ *  WT scores 0.18-0.45, and the 6:U|A seed variant loses most of them and
+ *  gains RAC1. Their correlations are ILLUSTRATIVE, fixed numbers that look
+ *  like measurements so the example exercises the score; two are left blank
+ *  to show the default. Rerun the demo check before changing the list.
+ *
+ *  hg19: three of those transcripts are absent from the hg19 reference, so
+ *  hg19 keeps the earlier set, chosen so that each of hsa-miR-21-5p,
+ *  let-7a-5p, miR-155-5p, miR-101-3p and miR-1-3p bridges at least one pair;
+ *  no correlations, no matching miRNA example. */
 export interface ExamplePair {
   gene: string;
   lncrna: string;
   lncrnaLabel: string;
+  /** Illustrative correlation magnitudes; a missing key is a blank column. */
+  corr?: Partial<Record<CorrKey, number>>;
 }
 
-const HUMAN_EXAMPLE_PAIRS: ExamplePair[] = [
+const HG38_EXAMPLE_PAIRS: ExamplePair[] = [
+  { gene: "STMN1", lncrna: "ENST00000610851", lncrnaLabel: "MALAT1",
+    corr: { mirna_gene: 0.72, mirna_lncrna: 0.64, gene_lncrna: 0.58 } },
+  { gene: "PTGS2", lncrna: "ENST00000650366", lncrnaLabel: "XIST",
+    corr: { mirna_gene: 0.61, gene_lncrna: 0.47 } },
+  { gene: "ATG4D", lncrna: "ENST00000597346", lncrnaLabel: "KCNQ1OT1",
+    corr: { mirna_gene: 0.55, mirna_lncrna: 0.49, gene_lncrna: 0.66 } },
+  { gene: "FOS", lncrna: "ENST00000656268", lncrnaLabel: "SNHG1",
+    corr: { mirna_gene: 0.68, mirna_lncrna: 0.52, gene_lncrna: 0.6 } },
+  { gene: "MYCN", lncrna: "ENST00000546682", lncrnaLabel: "SNHG14",
+    corr: { mirna_gene: 0.59, mirna_lncrna: 0.71, gene_lncrna: 0.63 } },
+  { gene: "EZH2", lncrna: "ENST00000650366", lncrnaLabel: "XIST",
+    corr: { mirna_gene: 0.77, mirna_lncrna: 0.45, gene_lncrna: 0.69 } },
+  { gene: "MCL1", lncrna: "ENST00000610851", lncrnaLabel: "MALAT1",
+    corr: { mirna_gene: 0.66, mirna_lncrna: 0.64, gene_lncrna: 0.74 } },
+  { gene: "RAC1", lncrna: "ENST00000501122", lncrnaLabel: "NEAT1",
+    corr: { mirna_lncrna: 0.57, gene_lncrna: 0.51 } },
+];
+
+const HG19_EXAMPLE_PAIRS: ExamplePair[] = [
   { gene: "BCL2", lncrna: "ENST00000597346", lncrnaLabel: "KCNQ1OT1" },
   { gene: "CDK6", lncrna: "ENST00000501122", lncrnaLabel: "NEAT1" },
   { gene: "CCND1", lncrna: "ENST00000429829", lncrnaLabel: "XIST" },
@@ -200,15 +230,34 @@ const HUMAN_EXAMPLE_PAIRS: ExamplePair[] = [
 ];
 
 const EXAMPLE_PAIRS: Record<string, ExamplePair[]> = {
-  hg38: HUMAN_EXAMPLE_PAIRS,
-  hg19: HUMAN_EXAMPLE_PAIRS,
+  hg38: HG38_EXAMPLE_PAIRS,
+  hg19: HG19_EXAMPLE_PAIRS,
 };
 
 export function examplePairs(genome: string): ExamplePair[] | null {
   return EXAMPLE_PAIRS[genome] ?? null;
 }
 
-/** The example as pairs-textarea text: gene and lncRNA only, comma-separated. */
+/** True when any pair of the set carries an (illustrative) correlation. */
+export function exampleHasCorrelations(pairs: ExamplePair[]): boolean {
+  return pairs.some((pair) => pair.corr && Object.keys(pair.corr).length > 0);
+}
+
+/** The example as pairs-textarea text, comma-separated. Gene and lncRNA only
+ *  when the set has no correlations; otherwise all five columns, a blank
+ *  correlation written as an empty field so it parses as "defaulted". */
 export function examplePairsText(pairs: ExamplePair[]): string {
-  return pairs.map((pair) => `${pair.gene}, ${pair.lncrna}`).join("\n");
+  const withCorr = exampleHasCorrelations(pairs);
+  return pairs
+    .map((pair) => {
+      const fields = [pair.gene, pair.lncrna];
+      if (withCorr) {
+        for (const key of CORR_COLUMNS) {
+          const value = pair.corr?.[key];
+          fields.push(value === undefined ? "" : String(value));
+        }
+      }
+      return fields.join(", ");
+    })
+    .join("\n");
 }

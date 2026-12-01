@@ -378,11 +378,17 @@ before `POST /api/v1/jobs`: it returns `null` rather than a partial payload
 whenever the run is not submittable. Keep new validation there, not only in a
 step component, so a user who jumps back to Review cannot bypass it.
 
-The Select Target card and the Pairs step offer **Load example …** buttons
-(`targetExampleSet` in `lib/targets.ts`, `examplePairs` in `lib/pairs.ts`), human
-only. Every entry was checked against the backend reference and in real jobs
-for non-empty results — rerun that check before changing a list. The examples
-never carry correlations: those are measurements.
+The Select Target card, the Network miRNA step and the Pairs step offer
+**Load example …** buttons (`targetExampleSet` in `lib/targets.ts`,
+`exampleMirna` in `lib/networkExample.ts`, `examplePairs` in `lib/pairs.ts`),
+human only. Every entry was checked against the backend reference and in real
+jobs for non-empty results — rerun that check before changing a list. The
+Network examples are a matched set for hg38 (hsa-miR-101-3p, precursor
+hsa-mir-101-1, one 6:U|A variant, applied by the store's `applyMirnaExample`;
+eight pairs that all bridge it, the same inputs as the server's demo network
+job) and carry ILLUSTRATIVE correlations, fixed numbers labelled as such in the
+UI, two left blank to show the default. hg19 keeps the older five-pair set
+without correlations and has no miRNA example.
 
 Shared domain logic lives in `lib/` and is deliberately shared between the two
 wizards so they cannot drift from each other or from the backend —
