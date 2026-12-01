@@ -9,6 +9,8 @@ import type {
   EnrichmentRunResponse,
   DemoJob,
   DemoJobsResponse,
+  RuntimeEstimate,
+  RuntimeEstimatePayload,
   JobRecord,
   JobResultsParams,
   JobResultsResponse,
@@ -166,6 +168,15 @@ export async function getJob(jobId: string): Promise<JobRecord> {
 export async function getDemoJobs(): Promise<DemoJob[]> {
   const body = await fetchJson<DemoJobsResponse>("/api/v1/jobs/demo");
   return body.demo_jobs ?? [];
+}
+
+/** Rough compute time for a job described like a submission (backend >= 0.3.41;
+ *  older backends answer 404, which callers treat as "no estimate"). */
+export async function estimateRuntime(payload: RuntimeEstimatePayload): Promise<RuntimeEstimate> {
+  return fetchJson<RuntimeEstimate>("/api/v1/jobs/estimate", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 }
 
 export async function getNetwork(

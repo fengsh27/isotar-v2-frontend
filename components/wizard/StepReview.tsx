@@ -9,7 +9,9 @@ import { evaluateOperationState } from "@/lib/operation";
 import { SPECIES_OPTIONS, TOOL_OPTIONS, WORKFLOW_LABELS } from "@/lib/constants";
 import { trackJobId } from "@/lib/jobStorage";
 import { parseTargets } from "@/lib/targets";
+import { wizardEstimatePayload } from "@/lib/runtime";
 import { useWizardStore } from "@/stores/wizardStore";
+import { RuntimeEstimate } from "@/components/wizard/RuntimeEstimate";
 
 function buildManifestPreview(args: {
   mirnaId: string;
@@ -237,6 +239,23 @@ export function StepReview() {
         <p>
           <strong>Configuration:</strong> {config.cores} cores
         </p>
+        <RuntimeEstimate
+          compact
+          suggestTargets={workflow === "mir-target" || workflow === "mir-lncrna"}
+          payload={wizardEstimatePayload({
+            workflow,
+            species,
+            humanReference,
+            tools,
+            cores: config.cores,
+            useCustomMirnaSeq,
+            customMirnaSeq,
+            modifications,
+            shiftLeft,
+            shiftRight,
+            targetGeneIds,
+          })}
+        />
         <p>
           <strong>Max runtime:</strong> {config.maxRuntime}
         </p>

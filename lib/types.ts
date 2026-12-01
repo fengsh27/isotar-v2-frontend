@@ -64,6 +64,49 @@ export interface NetworkVariantSpec {
 
 /** Payload for the mir-network workflow: a list of miRNAs run against both the
  *  gene and lncRNA pools, with optional ceRNA pairs. */
+/** Body of `POST /api/v1/jobs/estimate`: the submission's fields, as far as
+ *  the wizard has them. Only counts matter for the estimate, so `variants`
+ *  may hold empty specs and `pairs` bare gene / lncRNA ids. */
+export interface RuntimeEstimatePayload {
+  workflow: WorkflowType;
+  genome?: string;
+  tools: string[];
+  cores: number;
+  mirna_seq?: string;
+  modifications?: string[];
+  shift?: string;
+  target_count?: number;
+  mirna_ids?: string[];
+  variants?: Record<string, object[]>;
+  pairs?: { gene: string; lncrna: string }[];
+  restrict_to_pairs?: boolean;
+}
+
+export interface RuntimeEstimateTool {
+  tool: string;
+  pool: "gene" | "lncrna";
+  seconds: number;
+  /** `history`: from finished jobs on this server; `defaults`: built-in table. */
+  basis: "history" | "defaults";
+  history_jobs: number;
+}
+
+/** Rough compute time for a job, before submission (backend >= 0.3.41).
+ *  Tools run one after another, so `total_seconds` is their sum. Queue wait
+ *  is not included. */
+export interface RuntimeEstimate {
+  workflow: WorkflowType;
+  genome: string;
+  cores: number;
+  /** Records predicted: the wild type plus its variants. */
+  sequences: number;
+  /** A target filter (or restrict-to-pairs) applies, so tools finish in seconds. */
+  filtered: boolean;
+  tools: RuntimeEstimateTool[];
+  total_seconds: number;
+  basis: "history" | "defaults" | "mixed";
+}
+
 export interface CreateNetworkJobPayload {
   workflow: "mir-network";
   mirna_ids: string[];

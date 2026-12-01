@@ -47,7 +47,12 @@ by several independent tools are usually more reliable, so choose several.
 
 - **TargetScan** is available only for human, mouse, fruit fly, zebrafish and *C. elegans*.
 - **Run time** depends mostly on the tools. Genome-wide, miRanda, TargetScan and DMISO take seconds to
-  a few minutes, miRmap and PITA several minutes, and **RNAhybrid** can take close to an hour.
+  a few minutes, miRmap and PITA several minutes, and **RNAhybrid** can take close to an hour or more.
+  The Configuration step shows an **estimated runtime** for the tools you selected, per tool and in
+  total, based on how long finished jobs took on this server. It is rough, counts compute time only
+  (not waiting behind other jobs), and shrinks with more cores and grows with each variant. When a
+  genome-wide job would take hours, the panel reminds you that a **Select Target** list brings it down
+  to about a minute.
 
 ## 5. Configuration
 
