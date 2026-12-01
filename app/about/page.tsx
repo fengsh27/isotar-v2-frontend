@@ -26,16 +26,18 @@ const LINKS = [
 export default function AboutPage() {
   return (
     <section className="surface-panel-strong rounded-2xl p-6 fade-rise">
-      <h1 className="text-2xl font-semibold text-zinc-900">About isotar</h1>
+      <h1 className="text-2xl font-semibold text-zinc-900">About isoTar 2</h1>
       <p className="mt-2 text-sm text-zinc-700">
-        isotar is a web platform for miRNA-centered target prediction and downstream enrichment
-        analysis with asynchronous, manifest-backed jobs.
+        isoTar 2 is a web platform for miRNA-centered target prediction and downstream enrichment
+        analysis with asynchronous, manifest-backed jobs. It is the successor of isoTar (Distefano et
+        al., 2019): the same consensus prediction engine, extended to lncRNA targets, ceRNA networks,
+        literature verification and per-variant results.
       </p>
       <p className="mt-3 text-sm text-zinc-700">
-        isoTar is open source and published as Docker images, so a lab can run the same tool on
+        isoTar 2 is open source and published as Docker images, so a lab can run the same tool on
         its own server with more CPU per job and without sending data anywhere. See{" "}
         <Link href="/docs/deployment" className="text-teal-700 underline">
-          Run isoTar locally
+          Run isoTar 2 locally
         </Link>
         .
       </p>

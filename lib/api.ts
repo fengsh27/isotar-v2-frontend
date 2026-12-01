@@ -98,7 +98,7 @@ function errorMessage(data: unknown, response: Response): string {
 }
 
 /** Describe a response whose body is not JSON — almost always an HTML page
- *  from something between the browser and isoTar (gateway timeout, firewall
+ *  from something between the browser and isoTar 2 (gateway timeout, firewall
  *  block, login page). Names the status, the page's own title and the request,
  *  so the failure can be reported and traced. */
 function nonJsonMessage(response: Response, raw: string, path: string): string {
@@ -111,7 +111,7 @@ function nonJsonMessage(response: Response, raw: string, path: string): string {
   const what = response.ok
     ? `expected data from ${request} but received a web page instead (${statusLine(response)})`
     : `${request} failed with ${statusLine(response)}; the server returned a web page instead of an error message`;
-  return `${what}${text ? `: "${text}"` : ""}. This usually comes from the network proxy in front of isoTar; please try again, and report the time and job ID if it persists.`;
+  return `${what}${text ? `: "${text}"` : ""}. This usually comes from the network proxy in front of isoTar 2; please try again, and report the time and job ID if it persists.`;
 }
 
 export async function validateMiRNA(

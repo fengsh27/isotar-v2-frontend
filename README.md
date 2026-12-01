@@ -1,6 +1,6 @@
 # isotar-v2-frontend
 
-Web frontend for **isotar**, a bioinformatics tool for miRNA-centered target
+Web frontend for **isoTar 2**, a bioinformatics tool for miRNA-centered target
 prediction and downstream enrichment analysis. Built with Next.js (App Router),
 HeroUI, Tailwind CSS, and Zustand.
 

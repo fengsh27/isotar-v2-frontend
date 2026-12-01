@@ -1,7 +1,7 @@
 // Clipboard access with a non-secure-context fallback.
 //
 // `navigator.clipboard` is only exposed in secure contexts (HTTPS, or
-// localhost). isoTar is commonly served over plain HTTP on an internal host
+// localhost). isoTar 2 is commonly served over plain HTTP on an internal host
 // (see docker-compose: 9501:3000), where the async Clipboard API is simply
 // absent — so the modern path alone would always fail there. The
 // `document.execCommand("copy")` fallback is deprecated but remains the only

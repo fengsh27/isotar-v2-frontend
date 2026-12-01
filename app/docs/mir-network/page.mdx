@@ -1,12 +1,12 @@
 import { Callout } from "@/components/docs/Callout";
 import { TutorialVideo } from "@/components/docs/TutorialVideo";
 
-export const metadata = { title: "miR-Network Visualization · isoTar docs" };
+export const metadata = { title: "miR-Network Visualization · isoTar 2 docs" };
 
 # miR-Network Visualization
 
 miR-Network tests ceRNA hypotheses. You give one miRNA and a list of candidate gene–lncRNA pairs;
-isoTar predicts whether the miRNA binds **both** members of each pair, scores every pair it bridges,
+isoTar 2 predicts whether the miRNA binds **both** members of each pair, scores every pair it bridges,
 and draws the result as a gene ↔ miRNA ↔ lncRNA network.
 
 Use it when you already have candidate pairs, for example genes and lncRNAs whose expression is
@@ -70,7 +70,7 @@ FMO2, ENST00000668474, , 0.48, 0.66
   there is no miRNA example.
 
 <Callout tone="warning" title="lncRNAs must be Ensembl transcript IDs (ENST…)">
-  Predictions are made per transcript, so isoTar rejects lncRNA **symbols** (`MAGI2-AS3`) and
+  Predictions are made per transcript, so isoTar 2 rejects lncRNA **symbols** (`MAGI2-AS3`) and
   **gene** IDs (`ENSG…`) with "lncRNA ID(s) cannot be used". Use the transcript ID instead.
 </Callout>
 
@@ -83,7 +83,7 @@ some of them.
 - If that pair is not bridged, add the gene's other transcripts as extra lines, each with the same
   gene and correlations. The result then shows which transcripts the miRNA is predicted to bind.
 
-isoTar checks every gene and lncRNA against the species' reference as you type, and flags any it
+isoTar 2 checks every gene and lncRNA against the species' reference as you type, and flags any it
 cannot find before you submit.
 
 ## 4. Configuration and 5. Review & Run
@@ -91,7 +91,7 @@ cannot find before you submit.
 The default of 8 CPU cores suits almost every job (Advanced settings, collapsed by default). The
 Review step lists the species, miRNA, number of pairs and tools; click **Start Job** to submit.
 
-isoTar always runs **every tool available for the species**: all six on the gene side and five on
+isoTar 2 always runs **every tool available for the species**: all six on the gene side and five on
 the lncRNA side, where TargetScan does not run. For species without TargetScan (rat, macaque,
 chimpanzee, dog, opossum) the gene side uses five. The tool set is fixed so that scores mean the
 same thing in every job.

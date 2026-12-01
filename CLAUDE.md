@@ -1,6 +1,6 @@
 ## 1. Project Overview
 
-**isotar** is a web-based bioinformatics tool for **miRNA-centered target prediction and downstream enrichment analysis**.
+**isoTar 2** (repositories still named isoTar-v2 / isotar-v2-frontend) is a web-based bioinformatics tool for **miRNA-centered target prediction and downstream enrichment analysis**.
 
 ### Workflows
 

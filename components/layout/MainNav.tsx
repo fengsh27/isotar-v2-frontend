@@ -10,7 +10,7 @@ const LINK_ACTIVE = "bg-white font-semibold text-teal-700 shadow-sm";
 
 // No `new=1` on the two /run links: switching workflows from the nav keeps the
 // wizard inputs entered so far. The landing-page CTAs still pass it, so
-// "Run isoTar analysis" starts a clean run.
+// "Run isoTar 2 analysis" starts a clean run.
 const NAV_ITEMS = [
   { href: "/run?workflow=mir-target", label: "miR-Target Prediction", workflow: "mir-target" },
   { href: "/run?workflow=mir-lncrna", label: "miR-LncRNA Prediction", workflow: "mir-lncrna" },
@@ -62,7 +62,7 @@ export function MainNav() {
     <nav className="flex items-center gap-1 rounded-xl border border-zinc-300 bg-[#e6eee2] p-1 text-base font-medium text-zinc-700">
       {/* useSearchParams needs a Suspense boundary; the fallback keeps the bar
           the same size so the header does not jump on first paint. */}
-      <Suspense fallback={<span className="px-3.5 py-2 opacity-0">isoTar</span>}>
+      <Suspense fallback={<span className="px-3.5 py-2 opacity-0">isoTar 2</span>}>
         <NavLinks />
       </Suspense>
     </nav>

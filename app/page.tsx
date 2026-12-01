@@ -49,7 +49,7 @@ export default function Home() {
         </h1>
 
         <p className="mx-auto mt-5 max-w-3xl text-lg text-zinc-700">
-          isoTar is a high-performance web application for analyzing microRNAs harboring RNA
+          isoTar 2 is a high-performance web application for analyzing microRNAs harboring RNA
           editing sites and isomiRs through multi-tool consensus prediction and downstream
           functional enrichment.
         </p>
@@ -70,7 +70,7 @@ export default function Home() {
           <Dropdown>
             <DropdownTrigger>
               <Button className="h-11 rounded-xl bg-teal-700 px-5 font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-1 hover:bg-teal-800 hover:shadow-xl hover:shadow-teal-900/20 active:scale-[0.98]">
-                Run isoTar analysis
+                Run isoTar 2 analysis
               </Button>
             </DropdownTrigger>
             <DropdownMenu
@@ -117,20 +117,22 @@ export default function Home() {
       </section>
 
       <section className="surface-panel rounded-2xl px-6 py-10 md:px-10">
-        <h2 className="text-2xl font-semibold text-zinc-900">Why isoTar?</h2>
+        <h2 className="text-2xl font-semibold text-zinc-900">Why isoTar 2?</h2>
         <p className="mt-4 text-zinc-700">
           High-throughput sequencing has revealed a complex miRNAome shaped by RNA editing and
           isomiRs. Modifications occurring within miRNA seed regions can dramatically alter target
           recognition, giving rise to novel miRNA-gene interactions.
         </p>
         <p className="mt-3 text-zinc-700">
-          isoTar was developed to explicitly model these miRNA sequence variations and assess their
-          functional impact through consensus target prediction and enrichment analysis.
+          isoTar (Distefano et al., 2019) was developed to explicitly model these miRNA sequence variations
+          and assess their functional impact through consensus target prediction and enrichment analysis.
+          isoTar 2 is its successor: the same consensus engine, extended to lncRNA targets, ceRNA
+          networks and literature verification, with per-variant results you can compare.
         </p>
       </section>
 
       <section className="surface-panel rounded-2xl px-6 py-10 md:px-10">
-        <h2 className="text-center text-2xl font-semibold text-zinc-900">What isoTar does</h2>
+        <h2 className="text-center text-2xl font-semibold text-zinc-900">What isoTar 2 does</h2>
 
         <div className="mx-auto mt-8 grid max-w-5xl gap-6 md:grid-cols-2">
           <Card className="surface-panel rounded-2xl border-0">
@@ -164,7 +166,7 @@ export default function Home() {
       </section>
 
       <section className="surface-panel rounded-2xl px-6 py-10 md:px-10">
-        <h2 className="text-center text-2xl font-semibold text-zinc-900">isoTar workflow</h2>
+        <h2 className="text-center text-2xl font-semibold text-zinc-900">isoTar 2 workflow</h2>
         <div className="mt-7 flex flex-wrap justify-center gap-3 text-sm">
           {[
             "miRNA and variants",
