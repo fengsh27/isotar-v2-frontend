@@ -27,16 +27,19 @@ the two workflows *appeared* separate only because the nav links carried
    so the miR-Target miRNA is wiped. Switch back and you see the lncRNA values,
    silently, with no way to recover the originals.
 
-2. **`targetGeneIds` carries an incompatible vocabulary.** One string field,
-   two ID namespaces (`components/wizard/StepConfig.tsx:90-112`): gene labels /
-   RefSeq (`TP53`, `NM_000546`) for `mir-target`, Ensembl / FlyBase / WormBase
-   (`ENST…`, `ENSG…`) for `mir-lncrna`. Text typed under one workflow shows up
-   under the other, fails `findMalformedTargets`, and disables Next
-   (`StepConfig.tsx:123`, `:328`) on a step the user never touched.
+2. **`targetGeneIds` carries the other workflow's targets.** One string field
+   serves two reference pools: protein-coding genes for `mir-target` and
+   lncRNAs for `mir-lncrna`. Both now take gene labels and Ensembl / FlyBase /
+   WormBase IDs, so the shapes overlap and `findMalformedTargets` no longer
+   flags the carried-over text. Gene targets typed under miR-Target (`TP53`,
+   `ENSG00000141510`) appear under miR-LncRNA, where the backend check
+   (`/api/v1/targets/validate`) reports them as not found and disables Next on
+   a step the user never touched (`hasInvalidTargets` in
+   `components/wizard/StepConfig.tsx`).
 
 3. **`tools` is pruned silently.** TargetScan is in `LNCRNA_INCOMPATIBLE_TOOLS`
-   (`lib/constants.ts:177`). `StepTools` has a `useEffect` that deletes
-   unsupported tools *from the store* (`StepTools.tsx:49-59`). Select TargetScan
+   (`lib/constants.ts`). `StepTools` has a `useEffect` that deletes
+   unsupported tools *from the store* (`components/wizard/StepTools.tsx`). Select TargetScan
    under miR-Target, switch to miR-LncRNA, let step 3 render — TargetScan is
    gone, and it stays gone when you switch back. Violates the "no silent
    defaults" rule (CLAUDE.md §7.3).
@@ -44,12 +47,13 @@ the two workflows *appeared* separate only because the nav links carried
 4. **A bad job can be submitted.** `step` carries over too. Reach Review
    (step 5) in miR-Target with valid gene targets, then switch to miR-LncRNA:
    you land directly on Review & Run, so Config never re-renders and its
-   malformed-target gate never fires. `StepIndicator` only allows jumping
-   backward (`isJumpable = isComplete`, line 30), so nothing forces you through
-   Config again. `run()` only checks `toJobPayload()`, which validates
-   miRNA/tools/operation but never target shape (`StepReview.tsx:135-141`,
-   `stores/wizardStore.ts:232-235`). Result: a `mir-lncrna` job submitted with
-   `targets: ["TP53", "NM_000546"]`.
+   not-found gate never fires. `StepIndicator` only allows jumping backward
+   (`isJumpable = isComplete && …`), so nothing forces you through Config
+   again. `run()` in `StepReview` only checks `toJobPayload()`, whose target
+   check covers `mir-target` alone (it refuses malformed and RefSeq entries)
+   and is a shape check only — it cannot know whether a label is in the lncRNA
+   reference. Result: a `mir-lncrna` job submitted with
+   `targets: ["TP53", "ENSG00000141510"]`.
 
 ### Options considered
 

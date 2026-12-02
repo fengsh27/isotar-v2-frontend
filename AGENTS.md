@@ -9,7 +9,7 @@ two copies in sync, it is now a pointer. Put project rules in `CLAUDE.md`.
 
 ## Orientation (30 seconds)
 
-**isotar** is a Next.js (App Router) frontend for a miRNA target-prediction
+**isoTar 2** is a Next.js (App Router) frontend for a miRNA target-prediction
 backend. Users compose a job through a wizard, submit it, and watch the async
 run to completion.
 
@@ -29,7 +29,7 @@ Where things live:
 
 ```
 app/            routes (run/, network/, jobs/, jobs/[jobId]/, docs/, about/)
-components/     wizard/ (single-miRNA), wizard-network/, job/ (results)
+components/     wizard/ (single-miRNA), wizard-network/, job/ (results), docs/, layout/
 stores/         wizardStore.ts, networkWizardStore.ts  (Zustand, ephemeral)
 lib/            api.ts, constants.ts, types.ts + domain helpers
 data/           per-species miRNA catalogs (JSON)
@@ -56,7 +56,7 @@ data/           per-species miRNA catalogs (JSON)
    under `corr`. `CLAUDE.md` §5 has the formula and the WT-vs-variant rule.
 6. **`mir-target` and `mir-lncrna` share one store instance.** This is a known
    defect with four documented symptoms, up to "a `mir-lncrna` job can be
-   submitted with RefSeq gene targets". `TODO.md` has the analysis and the
+   submitted with the gene targets typed for `mir-target`". `TODO.md` has the analysis and the
    recommended fix — read it before touching `setWorkflow`, `StepTools`'
    pruning effect, or `targetGeneIds`.
 

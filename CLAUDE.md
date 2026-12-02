@@ -289,6 +289,7 @@ components/
   wizard-network/ → mir-network steps (incl. NetworkVariantsSection)
   job/            → job-detail views (NetworkGraph, VerificationPanel, tables, Venn/UpSet, …)
   docs/           → docs nav, Callout, TutorialVideo
+  layout/         → MainNav
 lib/              → API client, domain helpers, constants, types (verification.ts: literature helpers)
 stores/           → the two Zustand wizard stores
 data/             → per-species miRNA catalogs (JSON)
@@ -307,7 +308,8 @@ because `next dev` runs Turbopack.
 
 All calls go through `lib/api.ts` using **relative** paths. The `rewrites()` in
 `next.config.ts` proxy them server-side to `API_BASE` (server-only, defaults to
-`http://127.0.0.1:5001`; `.env.local` currently points at port `5053`).
+`http://127.0.0.1:5001`; set it in `.env.local` for `yarn dev`, and at build time for
+`yarn build`, since the rewrites are fixed when the app is built).
 
 * `NEXT_PUBLIC_API_BASE` exists only to **bypass** that proxy for a deployment
   where the API lives on another origin. It is normally unset.
