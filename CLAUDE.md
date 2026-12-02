@@ -52,9 +52,11 @@ There is no test suite. `yarn lint` (ESLint) and `yarn build` are the only
 automated checks. Releases go through `standard-version` (`yarn release`),
 which bumps `package.json` and writes `CHANGELOG.md` from conventional-commit
 messages — so commit messages matter. `NEXT_PUBLIC_APP_VERSION` is injected
-from `package.json` at build time and surfaced in the UI. The frontend image
-tag in `docker-compose.yml` is maintained by hand and currently lags the
-package version.
+from `package.json` at build time and surfaced in the UI. The image tags in
+`docker-compose.yml` (and the pinned `docker run` example on
+`/docs/deployment`) are maintained by hand: bump them, together with the
+backend repo's `docker-compose.yml` and `INSTALL.md`, when a release pair is
+pushed to Docker Hub.
 
 ### Backend (assumed / external)
 - RESTful API
@@ -289,6 +291,7 @@ components/
   wizard-network/ → mir-network steps (incl. NetworkVariantsSection)
   job/            → job-detail views (NetworkGraph, VerificationPanel, tables, Venn/UpSet, …)
   docs/           → docs nav, Callout, TutorialVideo
+  layout/         → MainNav
 lib/              → API client, domain helpers, constants, types (verification.ts: literature helpers)
 stores/           → the two Zustand wizard stores
 data/             → per-species miRNA catalogs (JSON)
@@ -307,7 +310,8 @@ because `next dev` runs Turbopack.
 
 All calls go through `lib/api.ts` using **relative** paths. The `rewrites()` in
 `next.config.ts` proxy them server-side to `API_BASE` (server-only, defaults to
-`http://127.0.0.1:5001`; `.env.local` currently points at port `5053`).
+`http://127.0.0.1:5001`; set it in `.env.local` for `yarn dev`, and at build time for
+`yarn build`, since the rewrites are fixed when the app is built).
 
 * `NEXT_PUBLIC_API_BASE` exists only to **bypass** that proxy for a deployment
   where the API lives on another origin. It is normally unset.

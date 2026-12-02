@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.23](https://github.com/fengsh27/isotar-v2-frontend/compare/v0.2.22...v0.2.23) (2026-12-02)
+
+
+### Bug Fixes
+
+* **ui:** two-line ceRNA pairs header and a full-size demo "Run your own" button ([9d55977](https://github.com/fengsh27/isotar-v2-frontend/commit/9d559777559a77c0d5352c6125a89a379c7a1477))
+
 ### [0.2.22](https://github.com/fengsh27/isotar-v2-frontend/compare/v0.2.21...v0.2.22) (2026-12-01)
 
 

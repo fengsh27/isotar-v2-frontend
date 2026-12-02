@@ -89,7 +89,11 @@ cannot find before you submit.
 ## 4. Configuration and 5. Review & Run
 
 The default of 8 CPU cores suits almost every job (Advanced settings, collapsed by default). The
-Review step lists the species, miRNA, number of pairs and tools; click **Start Job** to submit.
+Configuration step shows an **estimated runtime**: rough compute time, based on how long finished
+jobs took on this server, excluding any wait behind other jobs. Because only your pairs' targets
+are scanned, a network job is usually much shorter than a
+genome-wide prediction. The Review step lists the species, miRNA, number
+of pairs and tools, with the same estimate; click **Start Job** to submit.
 
 isoTar 2 always runs **every tool available for the species**: all six on the gene side and five on
 the lncRNA side, where TargetScan does not run. For species without TargetScan (rat, macaque,

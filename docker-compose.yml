@@ -8,7 +8,7 @@
 
 services:
   backend:
-    image: frankfeng78/isotar-v2:0.3.35
+    image: frankfeng78/isotar-v2:0.3.42
     container_name: isotar-v2-backend
     # nginx (8080) inside the container fronts the API and routes
     # /api/v1/* to the Flask app. The log directories are created in case an
@@ -53,7 +53,7 @@ services:
         # Baked into routes-manifest.json at build time; must match the
         # docker-network address of the backend service.
         API_BASE: http://backend:8080
-    image: frankfeng78/isotar-v2-frontend:0.2.13
+    image: frankfeng78/isotar-v2-frontend:0.2.23
     container_name: isotar-v2-frontend
     ports:
       - "${ISOTAR_PORT:-9501}:3000"

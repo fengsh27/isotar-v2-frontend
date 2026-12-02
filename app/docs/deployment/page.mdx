@@ -69,7 +69,7 @@ docker run -d --name isotar \
   -p 8080:8080 \
   -e ISOTAR_DEFAULT_CORES=16 -e ISOTAR_MAX_CORES_PER_JOB=16 -e ISOTAR_MAX_CONCURRENT_JOBS=2 \
   -v "$PWD/isotar-data":/opt/out \
-  frankfeng78/isotar-v2:0.3.35
+  frankfeng78/isotar-v2:0.3.42
 ```
 
 Submit a job, wait for it, and download the results:
@@ -109,8 +109,8 @@ Keep jobs × cores at or below the CPU limit. On a 64-core server shared with ot
 example: 16 cores per job, 3 concurrent jobs, limit 48.
 
 RNAhybrid takes most of a job's time and benefits most from extra cores. If runtime matters more
-than coverage, leave it out of the tool selection, or for network jobs choose
-**Scan only my pairs** so the tools skip the genome-wide scan.
+than coverage, leave it out of the tool selection, or give a **Select Target** list. Network
+jobs already scan only the targets of your pairs.
 
 ## Optional features and credentials
 
@@ -126,6 +126,21 @@ than coverage, leave it out of the tool selection, or for network jobs choose
 
 PubMed answers and model verdicts are cached in the data directory, so repeating a verification
 costs nothing.
+
+## Demo jobs (optional)
+
+A new installation has no demo jobs, so the home page shows no **View demo results** menu. To offer
+them, submit the ready-made set shipped in the backend image, let the jobs finish, then register
+one job per workflow:
+
+```bash
+docker compose exec -e ISOTAR_CONTAINER=isotar-v2-backend backend bash /opt/scripts/submit_demo_jobs.sh
+docker compose exec -w / backend python3.6 -m app_v1.demo_jobs mark <job_id>
+```
+
+The script prints the follow-up commands: run enrichment (and, for the network job, literature
+verification) once before marking, since a demo job is read-only afterwards.
+`python3.6 -m app_v1.demo_jobs unmark <workflow>` removes one again.
 
 ## Upgrading
 
