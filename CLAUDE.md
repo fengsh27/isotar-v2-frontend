@@ -52,9 +52,11 @@ There is no test suite. `yarn lint` (ESLint) and `yarn build` are the only
 automated checks. Releases go through `standard-version` (`yarn release`),
 which bumps `package.json` and writes `CHANGELOG.md` from conventional-commit
 messages — so commit messages matter. `NEXT_PUBLIC_APP_VERSION` is injected
-from `package.json` at build time and surfaced in the UI. The frontend image
-tag in `docker-compose.yml` is maintained by hand and currently lags the
-package version.
+from `package.json` at build time and surfaced in the UI. The image tags in
+`docker-compose.yml` (and the pinned `docker run` example on
+`/docs/deployment`) are maintained by hand: bump them, together with the
+backend repo's `docker-compose.yml` and `INSTALL.md`, when a release pair is
+pushed to Docker Hub.
 
 ### Backend (assumed / external)
 - RESTful API
