@@ -15,7 +15,7 @@ correlated in your data. To find a miRNA's targets without a hypothesis, use
 
 <TutorialVideo
   name="network-setup"
-  title="Tutorial 1 of 2: setting up a miR-Network job (hsa-miR-141-5p, two ceRNA pairs, hg38). The correlation values are examples."
+  title="Tutorial 1 of 2: setting up a miR-Network job with the built-in example (hsa-miR-101-3p and one variant, eight ceRNA pairs, hg38). The correlation values are illustrative."
 />
 
 ## 1. Species
@@ -50,13 +50,13 @@ Separate columns with commas or tabs, so you can paste straight from a spreadshe
 
 ```
 gene,lncRNA,corr_mirna_gene,corr_mirna_lncrna,corr_gene_lncrna
-QKI, ENST00000651976, 0.62, 0.55, 0.71
-FMO2, ENST00000668474, , 0.48, 0.66
+STMN1, ENST00000610851, 0.72, 0.64, 0.58
+PTGS2, ENST00000650366, 0.61, , 0.47
 ```
 
 - A **header row** as the first line is ignored when its first two columns are `gene` and `lncRNA`.
 - **Leave a correlation empty** (keep its comma) and it counts as 1, so that pair is ranked on
-  prediction agreement alone. Above, FMO2's corr(miRNA, gene) is empty.
+  prediction agreement alone. Above, PTGS2's corr(miRNA, lncRNA) is empty.
 - Correlations are **magnitudes**: a negative value is read as its absolute value. A value above 1
   is rejected.
 - The table under the box, **What will be submitted**, shows exactly how each line was read.
@@ -104,7 +104,7 @@ same thing in every job.
 
 <TutorialVideo
   name="network-results"
-  title="Tutorial 2 of 2: reading the network, the pair table and the ceRNA score."
+  title="Tutorial 2 of 2: reading the network, the ceRNA score and the literature verification (the site's demo job)."
 />
 
 The result shows **only the pairs the miRNA bridges**: the miRNA is predicted, by at least one

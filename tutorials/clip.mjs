@@ -5,6 +5,7 @@
 //   OUT_DIR     output directory (default ../public/videos)
 //   ZOOM        page zoom, so the UI stays legible when the clip is shown in a
 //               docs column (default 1.15)
+//   JOB_ID      job for the results clips (default: the server's demo job)
 //
 // Each clip is written to OUT_DIR as <name>.webm, <name>.vtt (captions timed to
 // the steps) and <name>.jpg (the poster shown before playback; a clip's first
@@ -41,12 +42,15 @@ const CURSOR_SCRIPT = `
     const dot = document.createElement("div");
     dot.id = "tut-cursor";
     document.body.appendChild(dot);
-    window.addEventListener("mousemove", (e) => { dot.style.left = e.clientX + "px"; dot.style.top = e.clientY + "px"; }, true);
+    // The page is CSS-zoomed, and so are these fixed elements: divide the
+    // pointer's viewport position by the zoom or they land ZOOM times too far.
+    const Z = ${ZOOM};
+    window.addEventListener("mousemove", (e) => { dot.style.left = e.clientX / Z + "px"; dot.style.top = e.clientY / Z + "px"; }, true);
     window.addEventListener("mousedown", (e) => {
       dot.classList.add("down");
       const r = document.createElement("div");
       r.className = "tut-ripple";
-      r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px";
+      r.style.left = e.clientX / Z + "px"; r.style.top = e.clientY / Z + "px";
       document.body.appendChild(r);
       setTimeout(() => r.remove(), 700);
     }, true);
@@ -89,7 +93,14 @@ export async function startClip(browser) {
     /** Glide the cursor to the centre of an element. */
     async moveTo(locator) {
       await this.scrollTo(locator);
-      const box = await locator.boundingBox();
+      // A long smooth scroll can still be moving; aim at where it settles.
+      let box = await locator.boundingBox();
+      for (let i = 0; i < 20 && box; i++) {
+        await sleep(100);
+        const next = await locator.boundingBox();
+        if (next && Math.abs(next.y - box.y) < 1 && Math.abs(next.x - box.x) < 1) break;
+        box = next;
+      }
       if (!box) return;
       const to = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
       await page.mouse.move(mouse.x, mouse.y);
@@ -139,15 +150,16 @@ function toVtt(cues) {
   return `WEBVTT\n\n${body}`;
 }
 
-export async function waitForJob(jobId, minutes = 10) {
-  for (let i = 0; i < minutes * 12; i++) {
-    const res = await fetch(`${BASE}/api/v1/jobs/${jobId}`);
-    const { status } = await res.json();
-    if (status === "succeeded") return;
-    if (status === "failed" || status === "killed") throw new Error(`job ${jobId} ${status}`);
-    await sleep(5000);
-  }
-  throw new Error(`job ${jobId} did not finish within ${minutes} minutes`);
+/** The server's demo job for a workflow (GET /api/v1/jobs/demo), or the job
+ *  named by JOB_ID. The results clips are recorded from these, so recording
+ *  submits nothing and waits for nothing. */
+export async function demoJobId(workflow) {
+  if (process.env.JOB_ID) return process.env.JOB_ID;
+  const res = await fetch(`${BASE}/api/v1/jobs/demo`);
+  const { demo_jobs: jobs = [] } = await res.json().catch(() => ({}));
+  const job = jobs.find((j) => j.workflow === workflow);
+  if (!job) throw new Error(`${BASE} has no ${workflow} demo job; register one or set JOB_ID`);
+  return job.job_id;
 }
 
 /** Launch Chromium, run `record(browser)`, and always clean up raw video. */
