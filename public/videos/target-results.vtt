@@ -1,37 +1,45 @@
 WEBVTT
 
 1
-00:00:04.157 --> 00:00:10.206
-Consensus: how many targets at least 1, 2, 3 … of the tools predict.
+00:00:06.105 --> 00:00:11.921
+This is the site's demo job: the setup you just saw, already finished.
 
 2
-00:00:10.206 --> 00:00:19.592
-The UpSet plot shows which tools agree: each column is one combination of tools.
+00:00:11.921 --> 00:00:18.104
+Consensus: how many targets at least 1, 2, 3 … of the tools predict.
 
 3
-00:00:19.592 --> 00:00:26.250
-Search by gene symbol, gene name or tool. HMGA2 is a well-known let-7 target.
+00:00:18.104 --> 00:00:24.950
+The UpSet plot shows which tools agree: each column is one combination of tools.
 
 4
-00:00:26.250 --> 00:00:35.377
-Each row lists the tools that predict the target.
+00:00:24.950 --> 00:00:36.671
+One row per target transcript, sorted by how many tools predict it.
 
 5
-00:00:35.377 --> 00:00:42.010
-Targets are sorted by how many tools predict them, so the best-supported come first.
+00:00:36.671 --> 00:00:51.698
+Search by gene label, Ensembl ID, gene name or tool. HMGA2, a classic let-7 target, is predicted by five tools.
 
 6
-00:00:42.010 --> 00:00:46.847
-Download every prediction as a zip.
+00:00:51.698 --> 00:01:04.533
+A job with a variant has one record per sequence. Pick the variant to see its own targets.
 
 7
-00:00:46.847 --> 00:00:56.403
-Enrichment tests the predicted genes against pathway and gene-set databases (human, mouse and rat).
+00:01:04.533 --> 00:01:15.943
+Compare with WT classes every target as shared, gained, lost or changed.
 
 8
-00:00:56.403 --> 00:01:06.307
-The organism follows the job's species. Keep the adjusted P-value cutoff at 0.05 and run.
+00:01:15.943 --> 00:01:23.707
+LIN28A, predicted by five tools for the wild type, is no longer predicted for the seed variant.
 
 9
-00:01:06.307 --> 00:01:09.937
-Enrichment runs in the background and usually takes about a minute.
+00:01:23.707 --> 00:01:30.717
+"Lost" means no longer predicted, not proven unbound. Back to variant returns to its table.
+
+10
+00:01:30.717 --> 00:01:36.630
+Download every prediction as a zip.
+
+11
+00:01:36.630 --> 00:01:41.254
+On your own job, Run Enrichment Analysis starts enrichment; this demo's has already run.

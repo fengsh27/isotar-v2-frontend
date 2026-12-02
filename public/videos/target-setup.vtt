@@ -1,49 +1,61 @@
 WEBVTT
 
 1
-00:00:00.182 --> 00:00:05.463
+00:00:00.187 --> 00:00:07.414
 miR-Target predicts the genes a miRNA targets with several tools, and shows where the tools agree.
 
 2
-00:00:05.463 --> 00:00:18.006
-Step 1: choose the species. For human, also choose the genome reference; we use hg38.
+00:00:07.414 --> 00:00:18.556
+Step 1: the species. Human on hg38 is selected for you; change it if your data use another.
 
 3
-00:00:18.006 --> 00:00:30.096
+00:00:18.556 --> 00:00:31.020
 Step 2: pick the miRNA from the catalog. Type part of its name to filter.
 
 4
-00:00:30.096 --> 00:00:36.304
-The summary shows the mature sequence and where it sits on its precursor.
+00:00:31.020 --> 00:00:36.497
+let-7a-5p comes from three precursors; choose the one to build variants on.
 
 5
-00:00:36.304 --> 00:00:42.857
-Or choose Custom Sequence to paste your own mature sequence (17–30 nt).
+00:00:36.497 --> 00:00:42.840
+The summary shows the mature sequence and where it sits on its precursor.
 
 6
-00:00:42.857 --> 00:00:49.505
-Step 3 (optional): shift the mature sequence along its precursor, or change single bases.
+00:00:42.840 --> 00:00:51.569
+Or choose Custom Sequence to paste your own mature sequence (17–30 nt).
 
 7
-00:00:49.505 --> 00:01:04.140
-Each variant is predicted alongside the wild type and can be compared with it. We keep the wild type here.
+00:00:51.569 --> 00:01:07.627
+Step 3 (optional): shift the mature sequence along its precursor, or change single bases.
 
 8
-00:01:04.140 --> 00:01:16.048
-Step 4: choose the prediction tools. More tools give a stronger consensus.
+00:01:07.627 --> 00:01:17.992
+Here: A→G at position 3, in the seed. The wild type is always predicted too, so the variant can be compared with it.
 
 9
-00:01:16.048 --> 00:01:25.917
-To keep this example quick we choose four. RNAhybrid takes the longest on a genome-wide run.
+00:01:17.992 --> 00:01:41.412
+Step 4: choose the prediction tools. Targets that several tools agree on are more reliable.
 
 10
-00:01:25.917 --> 00:01:33.441
-Step 5: optionally limit predictions to genes you name. We predict genome-wide, which enrichment needs.
+00:01:41.412 --> 00:01:55.655
+Step 5: the estimate shows rough compute time per tool. Genome-wide, RNAhybrid takes most of it.
 
 11
-00:01:33.441 --> 00:01:40.175
-Step 6: review the job, then start it.
+00:01:55.655 --> 00:02:04.402
+Select Target limits the run to genes you name: labels or Ensembl IDs. Check Validation shows what each one matched.
 
 12
-00:01:40.175 --> 00:01:47.616
-The job runs in the background and shows each tool's progress. Keep this page's link to come back.
+00:02:04.402 --> 00:02:11.653
+With these ten genes the estimate drops to minutes.
+
+13
+00:02:11.653 --> 00:02:19.973
+We clear it: enrichment needs a genome-wide prediction.
+
+14
+00:02:19.973 --> 00:02:24.649
+Step 6: review exactly what will be submitted.
+
+15
+00:02:24.649 --> 00:02:31.065
+Start Job submits it. The job runs in the background; keep its page's link to come back.
