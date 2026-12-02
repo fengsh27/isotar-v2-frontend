@@ -40,9 +40,11 @@ resolved to and how many transcripts it selects.
 
 ## "gene(s) are not in the reference for this species"
 
-The gene symbol or RefSeq ID of a ceRNA pair was not found in the 3′ UTR reference of the species and genome you
-chose. Check the spelling, use the official symbol rather than an alias, and make sure the species
-is right (`TP53` is human, `Trp53` is mouse).
+The gene of a ceRNA pair (gene label, Ensembl gene or transcript ID, or RefSeq ID) was not found
+in the 3′ UTR reference of the species and genome you chose. Check the spelling, use the official
+symbol rather than an alias, and make sure the species is right (`TP53` is human, `Trp53` is
+mouse). An Ensembl transcript ID works only when it has an exact RefSeq equivalent; otherwise
+enter the gene label or Ensembl gene ID.
 
 ## My network result is empty, or some of my pairs are missing
 
@@ -82,6 +84,13 @@ table shows the conversion. Values above 1 are rejected.
 
 The **Jobs** page lists the jobs submitted from the current browser only. Keep each job page's link,
 which ends in the job ID; it opens the result from any computer.
+
+## Why can't I run enrichment or verification on a demo job?
+
+Demo jobs (**View demo results** on the home page, tagged **Demo** on the Jobs page) are shared by
+every visitor, so they are read-only: their enrichment and literature verification were run once
+and are shown as they are, and they cannot be removed or stopped. Click **Run your own** on the
+demo page and submit the same analysis as your own job to change anything.
 
 ## A job failed or looks wrong
 
