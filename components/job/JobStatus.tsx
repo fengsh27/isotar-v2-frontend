@@ -306,8 +306,8 @@ export function JobStatus({ jobId }: { jobId: string }) {
           description="This finished job is the site's example for this workflow and is shared by every visitor, so its results are read-only: enrichment and literature verification were run once and cannot be re-run here. Run the same analysis as your own job to change anything."
           endContent={
             <Button
-              size="sm"
-              variant="flat"
+              color="primary"
+              className="shrink-0 self-center whitespace-nowrap"
               onPress={() =>
                 router.push(
                   job.workflow === "mir-network"

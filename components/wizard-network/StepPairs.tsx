@@ -197,20 +197,22 @@ export function StepPairs() {
       </div>
 
       <div className="rounded-2xl border border-zinc-200 bg-white/80 p-4 space-y-3">
-        <div aria-hidden="true" className="flex flex-wrap items-center gap-x-1 gap-y-1 font-mono text-xs">
-          {PAIR_COLUMNS.map((column, index) => (
-            <span key={column.label} className="inline-flex items-center gap-1">
-              <span
-                className={`rounded-md px-2 py-0.5 ${
-                  column.optional ? "bg-zinc-100 text-zinc-700" : "bg-teal-50 font-semibold text-teal-800"
+        {/* Column header: one table row; required columns span both lines,
+            optional ones put "(optional)" under the label. */}
+        <div aria-hidden="true" className="overflow-x-auto">
+          <div className="flex w-max divide-x divide-zinc-200 overflow-hidden rounded-md border border-zinc-200 font-mono text-[11px] leading-tight">
+            {PAIR_COLUMNS.map((column) => (
+              <div
+                key={column.label}
+                className={`flex flex-col items-center justify-center whitespace-nowrap px-2 py-1 text-center ${
+                  column.optional ? "bg-zinc-50 text-zinc-700" : "bg-teal-50 font-semibold text-teal-800"
                 }`}
               >
-                {column.label}
-                {column.optional ? <span className="ml-1 font-sans text-zinc-400">(optional)</span> : null}
-              </span>
-              {index < PAIR_COLUMNS.length - 1 ? <span className="text-zinc-400">,</span> : null}
-            </span>
-          ))}
+                <span>{column.label}</span>
+                {column.optional ? <span className="font-sans text-zinc-400">(optional)</span> : null}
+              </div>
+            ))}
+          </div>
         </div>
         <Textarea
           label="Pairs (one per line)"
